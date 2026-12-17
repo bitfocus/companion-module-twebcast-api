@@ -126,6 +126,39 @@ function dimIfMissing(idFn, type, index) {
 	return twFeedback(idFn, type, { index }, { bgcolor: COLORS.dimBg, color: COLORS.dimFg }, true)
 }
 
+function dimUnless(idFn, type) {
+	return twFeedback(idFn, type, {}, { bgcolor: COLORS.dimBg, color: COLORS.dimFg }, true)
+}
+
+function screenTrackPrevButton(idFn) {
+	return button({
+		text: '$(twebcast:screen_track_prev_label)',
+		bgcolor: COLORS.screen,
+		color: COLORS.black,
+		actions: [twAction(idFn, 'screen_track_step', { direction: 'previous' })],
+		feedbacks: [dimUnless(idFn, 'screen_track_has_prev')],
+	})
+}
+
+function screenTrackLabelButton(idFn) {
+	return button({
+		text: '$(twebcast:selected_screen_track_label)',
+		bgcolor: COLORS.screen,
+		color: COLORS.black,
+		feedbacks: [dimUnless(idFn, 'screen_track_exists')],
+	})
+}
+
+function screenTrackNextButton(idFn) {
+	return button({
+		text: '$(twebcast:screen_track_next_label)',
+		bgcolor: COLORS.screen,
+		color: COLORS.black,
+		actions: [twAction(idFn, 'screen_track_step', { direction: 'next' })],
+		feedbacks: [dimUnless(idFn, 'screen_track_has_next')],
+	})
+}
+
 function slotButton(idFn, { kind, index, gotoAction, existsFeedback, activeFeedback, clusterColor }) {
 	return button({
 		text: `$(twebcast:${kind}_slot_${index}_name)`,
@@ -318,6 +351,9 @@ export function generateXlConfig() {
 			actions: [twAction(idFn, 'main_screen_play_toggle')],
 		}),
 	)
+	place(p1, 2, 3, screenTrackPrevButton(idFn))
+	place(p1, 2, 4, screenTrackLabelButton(idFn))
+	place(p1, 2, 5, screenTrackNextButton(idFn))
 	place(
 		p1,
 		3,
@@ -810,6 +846,9 @@ export function generateSmallConfig() {
 			actions: [twAction(idFn, 'main_screen_step', { direction: 'next' })],
 		}),
 	)
+	place(p6, 2, 1, screenTrackPrevButton(idFn))
+	place(p6, 2, 2, screenTrackLabelButton(idFn))
+	place(p6, 2, 3, screenTrackNextButton(idFn))
 	pages[6] = p6
 
 	return wrapConfig(pages)

@@ -284,6 +284,21 @@ export function UpdateActions(self) {
 				await self.runIndexedTrackCommand('screen', 'attachToggle')
 			},
 		},
+		screen_track_step: {
+			name: 'Current screen track: Previous / Next',
+			options: [
+				directionOption(
+					[
+						{ id: 'previous', label: 'Previous screen track' },
+						{ id: 'next', label: 'Next screen track' },
+					],
+					'next',
+				),
+			],
+			callback: async (action) => {
+				await self.runScreenTrackStep(action.options.direction)
+			},
+		},
 		event_action_trigger_index: {
 			name: 'Event action: Trigger #N',
 			options: [

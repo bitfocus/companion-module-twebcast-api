@@ -13,6 +13,7 @@ export function createInitialState() {
 		eventId: '',
 		screenAttached: {},
 		actionOkFlash: {},
+		selectedScreenTrackId: null,
 	}
 }
 
@@ -67,16 +68,62 @@ export function getMainParticipantTrack(state) {
 	)
 }
 
+/** All screen tracks in server order. */
+export function getScreenTracks(state) {
+	return (Array.isArray(state?.tracks) ? state.tracks : []).filter((track) => track.type === 'screen')
+}
+
+export function pickDefaultScreenTrack(tracks) {
+	const screens = (Array.isArray(tracks) ? tracks : []).filter((track) => track.type === 'screen')
+	return screens.find((track) => track.isMain) || screens[0] || null
+}
+
 /**
- * Main screen track for indexed templates: screen+isMain, then first screen, else null.
+ * Currently selected screen track, falling back to screen+isMain then the first screen.
+ */
+export function getSelectedScreenTrack(state) {
+	const screens = getScreenTracks(state)
+	if (screens.length === 0) return null
+	if (state?.selectedScreenTrackId) {
+		const match = screens.find((track) => track.id === state.selectedScreenTrackId)
+		if (match) return match
+	}
+	return pickDefaultScreenTrack(screens)
+}
+
+/**
+ * Indexed/template screen track: the currently selected screen, with the same fallback as getSelectedScreenTrack.
  */
 export function getMainScreenTrack(state) {
-	const list = Array.isArray(state?.tracks) ? state.tracks : []
-	return (
-		list.find((track) => track.type === 'screen' && track.isMain) ||
-		list.find((track) => track.type === 'screen') ||
-		null
-	)
+	return getSelectedScreenTrack(state)
+}
+
+/** 1-based index of the selected screen track, or 0 if none. */
+export function getSelectedScreenTrackIndex(state) {
+	const screens = getScreenTracks(state)
+	const selected = getSelectedScreenTrack(state)
+	if (!selected) return 0
+	const index = screens.findIndex((track) => track.id === selected.id)
+	return index >= 0 ? index + 1 : 0
+}
+
+export function hasPrevScreenTrack(state) {
+	return getSelectedScreenTrackIndex(state) > 1
+}
+
+export function hasNextScreenTrack(state) {
+	const index = getSelectedScreenTrackIndex(state)
+	return index >= 1 && index < getScreenTracks(state).length
+}
+
+/** Step to the previous/next screen track. Non-wrapping; no-op at the ends. */
+export function stepSelectedScreenTrack(state, direction) {
+	const screens = getScreenTracks(state)
+	const index = getSelectedScreenTrackIndex(state)
+	if (index < 1) return state
+	const nextIndex = direction === 'previous' ? index - 2 : index
+	if (nextIndex < 0 || nextIndex >= screens.length) return state
+	return { ...state, selectedScreenTrackId: screens[nextIndex].id }
 }
 
 export function parseIndex(value, max = INDEX_OPTION_MAX) {
@@ -168,10 +215,14 @@ export function nextSlotName(track) {
 export function applyTrackPoll(state, payload) {
 	const tracks = normalizeTracks(payload?.tracks)
 	const main = pickMainParticipantTrack(tracks)
+	const screens = tracks.filter((track) => track.type === 'screen')
+	const stillSelected = screens.some((track) => track.id === state.selectedScreenTrackId)
+	const fallback = pickDefaultScreenTrack(screens)
 	return {
 		...state,
 		tracks,
 		mainTrackId: main?.id || null,
+		selectedScreenTrackId: stillSelected ? state.selectedScreenTrackId : fallback?.id || null,
 	}
 }
 

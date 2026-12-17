@@ -188,6 +188,7 @@ describe('indexed actions and feedbacks', () => {
 			'main_screen_move_vertical',
 			'main_screen_play_toggle',
 			'main_screen_attach_toggle',
+			'screen_track_step',
 			'event_action_trigger_index',
 			'event_toggle_set_index',
 			'refresh_event_data',
@@ -209,6 +210,9 @@ describe('indexed actions and feedbacks', () => {
 			'event_toggle_index_active',
 			'main_screen_attached',
 			'screen_attached',
+			'screen_track_has_prev',
+			'screen_track_has_next',
+			'screen_track_exists',
 			'track_on_slot',
 		]) {
 			assert.ok(captured.feedbacks[id], `missing feedback ${id}`)

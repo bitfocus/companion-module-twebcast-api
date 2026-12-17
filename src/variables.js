@@ -7,7 +7,11 @@ import {
 	getIndexedToggleKey,
 	getMainParticipantTrack,
 	getMainScreenTrack,
+	getScreenTracks,
+	getSelectedScreenTrackIndex,
 	getSlotAtIndex,
+	hasNextScreenTrack,
+	hasPrevScreenTrack,
 	mainScreenAttachedLabel,
 	nextSlotName,
 	pickMainParticipantTrack,
@@ -33,6 +37,12 @@ export function buildVariableDefinitions(state) {
 		main_screen_current_slot: { name: 'Main screen track current slot (1-based)' },
 		main_screen_slot_count: { name: 'Main screen track slot count' },
 		main_screen_attached: { name: 'Main screen attach state (attached/detached)' },
+		selected_screen_track_index: { name: 'Selected screen track index (1-based)' },
+		selected_screen_track_count: { name: 'Number of screen tracks' },
+		selected_screen_track_name: { name: 'Selected screen track name' },
+		selected_screen_track_label: { name: 'Selected screen track button label' },
+		screen_track_prev_label: { name: 'Previous screen track button label' },
+		screen_track_next_label: { name: 'Next screen track button label' },
 		toggle1: { name: 'Toggle 1 is on' },
 		toggle2: { name: 'Toggle 2 is on' },
 		toggle3: { name: 'Toggle 3 is on' },
@@ -72,6 +82,8 @@ export function buildVariableValues(state, config = {}) {
 	const main = pickMainParticipantTrack(state.tracks) || null
 	const participant = getMainParticipantTrack(state)
 	const screen = getMainScreenTrack(state)
+	const screenIndex = getSelectedScreenTrackIndex(state)
+	const screenName = screen?.name ? String(screen.name) : ''
 	const values = {
 		event_id: String(config.eventId ?? state.eventId ?? '').trim(),
 		main_slot: main?.slot ?? '',
@@ -85,6 +97,13 @@ export function buildVariableValues(state, config = {}) {
 		main_screen_current_slot: screen?.slot ?? '',
 		main_screen_slot_count: screen?.slots?.length ?? 0,
 		main_screen_attached: mainScreenAttachedLabel(state),
+		selected_screen_track_index: screenIndex > 0 ? String(screenIndex) : '',
+		selected_screen_track_count: String(getScreenTracks(state).length),
+		selected_screen_track_name: screenName,
+		selected_screen_track_label:
+			screenIndex > 0 ? (screenName ? `Track ${screenIndex}\n${screenName}` : `Track ${screenIndex}`) : '',
+		screen_track_prev_label: hasPrevScreenTrack(state) ? '< TRACK' : '',
+		screen_track_next_label: hasNextScreenTrack(state) ? 'TRACK >' : '',
 		emeeting_running: state.emeetingRunning ? 'true' : 'false',
 		last_result: state.lastResult ?? '',
 		connection: state.connection ?? '',

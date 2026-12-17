@@ -15,8 +15,10 @@ import {
 	getIndexedToggleKey,
 	getMainParticipantTrack,
 	getMainScreenTrack,
+	getSelectedScreenTrack,
 	getSlotAtIndex,
 	parseIndex,
+	stepSelectedScreenTrack,
 	pickMainParticipantTrack,
 	setActionOkFlash,
 } from './state.js'
@@ -157,11 +159,11 @@ export default class TwebcastInstance extends InstanceBase {
 
 			this.state = applyActionPoll(applyTrackPoll(this.state, tracksPayload), actionsPayload)
 
-			const mainScreen = getMainScreenTrack(this.state)
-			if (mainScreen?.id) {
-				const attached = await readAttachedOrDetached(this.api, mainScreen.id)
+			const selectedScreen = getSelectedScreenTrack(this.state)
+			if (selectedScreen?.id) {
+				const attached = await readAttachedOrDetached(this.api, selectedScreen.id)
 				if (this.destroyed) return
-				this.state = applyScreenAttached(this.state, mainScreen.id, attached)
+				this.state = applyScreenAttached(this.state, selectedScreen.id, attached)
 			}
 
 			this.setConnectionStatus(InstanceStatus.Ok)
@@ -320,6 +322,26 @@ export default class TwebcastInstance extends InstanceBase {
 		if (mode === 'off' && !isOn) return
 
 		await this.runApiCommand('toggleButton', parsed)
+	}
+
+	async runScreenTrackStep(direction) {
+		const next = stepSelectedScreenTrack(this.state, direction === 'previous' ? 'previous' : 'next')
+		if (next.selectedScreenTrackId === this.state.selectedScreenTrackId) {
+			return
+		}
+
+		this.state = next
+		this.setVariableValues(buildVariableValues(this.state, this.config))
+		this.checkAllFeedbacks()
+
+		const selected = getSelectedScreenTrack(this.state)
+		if (!selected?.id || !this.api || this.destroyed) return
+
+		const attached = await readAttachedOrDetached(this.api, selected.id)
+		if (this.destroyed) return
+		this.state = applyScreenAttached(this.state, selected.id, attached)
+		this.setVariableValues(buildVariableValues(this.state, this.config))
+		this.checkAllFeedbacks()
 	}
 
 	async runEmeetingSet(mode = 'toggle') {

@@ -114,6 +114,14 @@ describe('screen move presets', () => {
 		const screenSection = captured.structure.find((section) => section.id === 'screen_controls')
 		assert.ok(screenSection)
 		const presetIds = screenSection.definitions.flatMap((group) => group.presets)
-		assert.deepEqual(presetIds, ['screen_play_toggle', 'screen_attach_toggle', 'screen_move_up', 'screen_move_down'])
+		assert.deepEqual(presetIds, [
+			'screen_play_toggle',
+			'screen_attach_toggle',
+			'screen_move_up',
+			'screen_move_down',
+			'screen_track_prev',
+			'screen_track_label',
+			'screen_track_next',
+		])
 	})
 })

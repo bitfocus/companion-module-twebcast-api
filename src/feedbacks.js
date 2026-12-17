@@ -5,7 +5,10 @@ import {
 	getIndexedToggleKey,
 	getMainParticipantTrack,
 	getMainScreenTrack,
+	getScreenTracks,
 	getSlotAtIndex,
+	hasNextScreenTrack,
+	hasPrevScreenTrack,
 	isActionConfigured,
 	isActionOkFlashing,
 	isMainScreenAttached,
@@ -236,6 +239,36 @@ export function UpdateFeedbacks(self) {
 			defaultStyle: { ...GREEN_ON },
 			options: [indexOption('Action index (1-based)')],
 			callback: (feedback) => isActionOkFlashing(self.state, feedback.options.index),
+		},
+		screen_track_has_prev: {
+			name: 'Previous screen track exists',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(20, 20, 20),
+				color: combineRgb(68, 68, 68),
+			},
+			options: [],
+			callback: () => hasPrevScreenTrack(self.state),
+		},
+		screen_track_has_next: {
+			name: 'Next screen track exists',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(20, 20, 20),
+				color: combineRgb(68, 68, 68),
+			},
+			options: [],
+			callback: () => hasNextScreenTrack(self.state),
+		},
+		screen_track_exists: {
+			name: 'A screen track exists',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(20, 20, 20),
+				color: combineRgb(68, 68, 68),
+			},
+			options: [],
+			callback: () => getScreenTracks(self.state).length > 0,
 		},
 	})
 }

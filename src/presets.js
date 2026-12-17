@@ -178,6 +178,49 @@ export function UpdatePresets(self) {
 			actionId: 'screen_move_down',
 			options: { trackId: defaultScreenTrackId },
 		}),
+		screen_track_prev: buttonPreset({
+			name: 'Previous screen track',
+			text: '$(twebcast:screen_track_prev_label)',
+			bgcolor: SCREEN_BG,
+			color: BLACK,
+			actionId: 'screen_track_step',
+			options: { direction: 'previous' },
+			feedbacks: [
+				{
+					feedbackId: 'screen_track_has_prev',
+					isInverted: true,
+					style: { bgcolor: combineRgb(20, 20, 20), color: combineRgb(68, 68, 68) },
+				},
+			],
+		}),
+		screen_track_label: buttonPreset({
+			name: 'Current screen track',
+			text: '$(twebcast:selected_screen_track_label)',
+			bgcolor: SCREEN_BG,
+			color: BLACK,
+			feedbacks: [
+				{
+					feedbackId: 'screen_track_exists',
+					isInverted: true,
+					style: { bgcolor: combineRgb(20, 20, 20), color: combineRgb(68, 68, 68) },
+				},
+			],
+		}),
+		screen_track_next: buttonPreset({
+			name: 'Next screen track',
+			text: '$(twebcast:screen_track_next_label)',
+			bgcolor: SCREEN_BG,
+			color: BLACK,
+			actionId: 'screen_track_step',
+			options: { direction: 'next' },
+			feedbacks: [
+				{
+					feedbackId: 'screen_track_has_next',
+					isInverted: true,
+					style: { bgcolor: combineRgb(20, 20, 20), color: combineRgb(68, 68, 68) },
+				},
+			],
+		}),
 		reload_participants: buttonPreset({
 			name: 'Reload participants',
 			text: 'Reload\nparticipants',
@@ -402,6 +445,12 @@ export function UpdatePresets(self) {
 					type: 'simple',
 					name: 'Move',
 					presets: ['screen_move_up', 'screen_move_down'],
+				},
+				{
+					id: 'screen_track',
+					type: 'simple',
+					name: 'Current screen track',
+					presets: ['screen_track_prev', 'screen_track_label', 'screen_track_next'],
 				},
 			],
 		},

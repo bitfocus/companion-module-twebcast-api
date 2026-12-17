@@ -76,12 +76,15 @@ Which actions and toggles exist, and the live ON/OFF of each configured toggle, 
 
 These actions use a **screen-track** dropdown. They never target participant tracks.
 
+Events with more than one screen track can step the **current screen track** (`< TRACK` / `TRACK >`). All indexed screen buttons (slots, play/pause, attach, move) then target that selected screen. With one screen track, the step buttons stay blank and dimmed.
+
 ### Dynamic main-track controls (for imported templates)
 
-These resolve the **main participant** track (`type === "participant"` and `isMain`, else the first participant) and the **main screen** track (`type === "screen"` and `isMain`, else the first screen). They never store UUIDs in the button config.
+These resolve the **main participant** track (`type === "participant"` and `isMain`, else the first participant) and the **current screen** track (the selected screen, defaulting to `type === "screen"` and `isMain`, else the first screen). They never store UUIDs in the button config.
 
 - Main participant: jump to slot #N, next/previous
 - Main screen: jump to slot #N, next/previous, move up/down, play/pause, attach
+- Current screen track: previous / next (non-wrapping)
 - Event action #N, event toggle #N (toggle / set on / set off)
 - Refresh event data
 
@@ -111,6 +114,8 @@ If the track or index does not exist, the action logs a warning and does nothing
 - Event toggle #N exists / is on (green when ON)
 - Main screen is attached (light-blue / black)
 - Screen is attached (per screen-track dropdown)
+- Previous / next screen track exists
+- A screen track exists
 
 ## Variables
 
@@ -132,6 +137,12 @@ Use the connection shortname `twebcast`, for example `$(twebcast:main_slot)`.
 | `main_screen_track_name`                        | Main screen track name                                             |
 | `main_screen_current_slot` / `_slot_count`      | Current slot and count                                             |
 | `main_screen_attached`                          | `attached` / `detached` / `""`                                     |
+| `selected_screen_track_index`                   | 1-based index of the current screen track, or `""`                 |
+| `selected_screen_track_count`                   | Number of screen tracks                                            |
+| `selected_screen_track_name`                    | Name of the current screen track                                   |
+| `selected_screen_track_label`                   | `Track N` plus name, for the display button                        |
+| `screen_track_prev_label`                       | `< TRACK` when a previous screen exists, else `""`                 |
+| `screen_track_next_label`                       | `TRACK >` when a next screen exists, else `""`                     |
 | `participant_slot_1_name` … `_26_name`          | Slot names on the main participant track (empty if unused)         |
 | `screen_slot_1_name` … `_26_name`               | Slot names on the main screen track (empty if unused)              |
 | `action_1_name` … `action_7_name`               | Event action labels (empty if that action is not in `get-all`)     |

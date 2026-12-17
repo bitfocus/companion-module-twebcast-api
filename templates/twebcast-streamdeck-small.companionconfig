@@ -3650,6 +3650,158 @@
         "2": {
           "0": {
             "type": "pagedown"
+          },
+          "1": {
+            "type": "button",
+            "style": {
+              "text": "$(twebcast:screen_track_prev_label)",
+              "textExpression": false,
+              "size": "14",
+              "png64": null,
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 0,
+              "bgcolor": 10868979,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [
+              {
+                "id": "sm-fb-0128",
+                "type": "screen_track_has_prev",
+                "instance_id": "twebcast",
+                "options": {},
+                "style": {
+                  "bgcolor": 1315860,
+                  "color": 4473924
+                },
+                "isInverted": true,
+                "children": []
+              }
+            ],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "sm-act-0127",
+                      "action": "screen_track_step",
+                      "instance": "twebcast",
+                      "options": {
+                        "direction": "previous"
+                      },
+                      "delay": 0
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "2": {
+            "type": "button",
+            "style": {
+              "text": "$(twebcast:selected_screen_track_label)",
+              "textExpression": false,
+              "size": "14",
+              "png64": null,
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 0,
+              "bgcolor": 10868979,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [
+              {
+                "id": "sm-fb-0129",
+                "type": "screen_track_exists",
+                "instance_id": "twebcast",
+                "options": {},
+                "style": {
+                  "bgcolor": 1315860,
+                  "color": 4473924
+                },
+                "isInverted": true,
+                "children": []
+              }
+            ],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
+          },
+          "3": {
+            "type": "button",
+            "style": {
+              "text": "$(twebcast:screen_track_next_label)",
+              "textExpression": false,
+              "size": "14",
+              "png64": null,
+              "alignment": "center:center",
+              "pngalignment": "center:center",
+              "color": 0,
+              "bgcolor": 10868979,
+              "show_topbar": "default"
+            },
+            "options": {
+              "relativeDelay": false,
+              "rotaryActions": false,
+              "stepAutoProgress": true
+            },
+            "feedbacks": [
+              {
+                "id": "sm-fb-0131",
+                "type": "screen_track_has_next",
+                "instance_id": "twebcast",
+                "options": {},
+                "style": {
+                  "bgcolor": 1315860,
+                  "color": 4473924
+                },
+                "isInverted": true,
+                "children": []
+              }
+            ],
+            "steps": {
+              "0": {
+                "action_sets": {
+                  "down": [
+                    {
+                      "id": "sm-act-0130",
+                      "action": "screen_track_step",
+                      "instance": "twebcast",
+                      "options": {
+                        "direction": "next"
+                      },
+                      "delay": 0
+                    }
+                  ],
+                  "up": []
+                },
+                "options": {
+                  "runWhileHeld": []
+                }
+              }
+            }
           }
         }
       }

@@ -73,7 +73,7 @@ yarn format               # prettier
 
 ## v1 scope
 
-Included: next/previous/goto slot, action 1–3, toggle 1–3, e-meeting, screen play/pause, attach (with live attached/detached feedback), move up, and move down, reloads, refresh now, boolean feedbacks, variables, sectioned presets, **dynamic position-indexed main-track controls**, and ready-to-import XL/Small Stream Deck templates.
+Included: next/previous/goto slot, action 1–3, toggle 1–3, e-meeting, screen play/pause, attach (with live attached/detached feedback), move up, and move down, **selectable current screen track** (`< TRACK` / `TRACK >`) for events with more than one screen, reloads, refresh now, boolean feedbacks, variables, sectioned presets, **dynamic position-indexed main-track controls**, and ready-to-import XL/Small Stream Deck templates.
 
 Not included: `reset-event` (destructive), screen playing/connected feedbacks, Bitfocus module store publishing.
 

@@ -14,7 +14,7 @@ const VARIABLE_RE = /\$\(twebcast:([a-zA-Z0-9_]+)\)/g
 const NUMERIC_KEY = /^(0|[1-9][0-9]*)$/
 
 const XL_PAGE_COUNTS = {
-	1: { total: 20, buttons: 17, slots: 0 },
+	1: { total: 23, buttons: 20, slots: 0 },
 	2: { total: 32, buttons: 29, slots: 26 },
 	3: { total: 10, buttons: 7, slots: 0 },
 	4: { total: 18, buttons: 15, slots: 0 },
@@ -27,7 +27,7 @@ const SMALL_PAGE_COUNTS = {
 	3: { total: 9, buttons: 7, slots: 0 },
 	4: { total: 11, buttons: 9, slots: 0 },
 	5: { total: 15, buttons: 13, slots: 12 },
-	6: { total: 9, buttons: 7, slots: 0 },
+	6: { total: 12, buttons: 10, slots: 0 },
 }
 
 function loadTemplate(name) {
@@ -283,6 +283,30 @@ function assertLiveFeedbackStyles(name, config) {
 	}
 }
 
+function controlAt(page, row, column) {
+	return page.controls[String(row)]?.[String(column)]
+}
+
+function assertScreenTrackButtons(page, row, columns) {
+	const prev = controlAt(page, row, columns[0])
+	const label = controlAt(page, row, columns[1])
+	const next = controlAt(page, row, columns[2])
+	assert.ok(prev, `missing < TRACK at ${row}/${columns[0]}`)
+	assert.ok(label, `missing Track N at ${row}/${columns[1]}`)
+	assert.ok(next, `missing TRACK > at ${row}/${columns[2]}`)
+	assert.equal(prev.style.text, '$(twebcast:screen_track_prev_label)')
+	assert.equal(downActions(prev)[0].action, 'screen_track_step')
+	assert.equal(downActions(prev)[0].options.direction, 'previous')
+	assert.ok(prev.feedbacks.some((feedback) => feedback.type === 'screen_track_has_prev' && feedback.isInverted))
+	assert.equal(label.style.text, '$(twebcast:selected_screen_track_label)')
+	assert.deepEqual(downActions(label), [])
+	assert.ok(label.feedbacks.some((feedback) => feedback.type === 'screen_track_exists' && feedback.isInverted))
+	assert.equal(next.style.text, '$(twebcast:screen_track_next_label)')
+	assert.equal(downActions(next)[0].action, 'screen_track_step')
+	assert.equal(downActions(next)[0].options.direction, 'next')
+	assert.ok(next.feedbacks.some((feedback) => feedback.type === 'screen_track_has_next' && feedback.isInverted))
+}
+
 describe('companionconfig templates', () => {
 	it('validates the XL template against module definitions', () => {
 		assertTemplate('twebcast-streamdeck-xl.companionconfig', generateXlConfig(), {
@@ -293,6 +317,7 @@ describe('companionconfig templates', () => {
 			pageCount: 5,
 			pageCounts: XL_PAGE_COUNTS,
 		})
+		assertScreenTrackButtons(loadTemplate('twebcast-streamdeck-xl.companionconfig').pages['1'], 2, [3, 4, 5])
 	})
 
 	it('validates the Small template against module definitions', () => {
@@ -304,5 +329,6 @@ describe('companionconfig templates', () => {
 			pageCount: 6,
 			pageCounts: SMALL_PAGE_COUNTS,
 		})
+		assertScreenTrackButtons(loadTemplate('twebcast-streamdeck-small.companionconfig').pages['6'], 2, [1, 2, 3])
 	})
 })
