@@ -54,12 +54,14 @@ function button({ text, bgcolor, color, size = '14', actions = [], feedbacks = [
 		type: 'button',
 		style: {
 			text,
+			textExpression: false,
 			size,
 			png64: null,
 			alignment: 'center:center',
 			pngalignment: 'center:center',
 			color: color ?? COLORS.white,
 			bgcolor,
+			show_topbar: 'default',
 		},
 		options: {
 			relativeDelay: false,
@@ -72,6 +74,9 @@ function button({ text, bgcolor, color, size = '14', actions = [], feedbacks = [
 				action_sets: {
 					down: actions,
 					up: [],
+				},
+				options: {
+					runWhileHeld: [],
 				},
 			},
 		},
@@ -113,6 +118,7 @@ function twFeedback(idFn, type, options, style, isInverted = false) {
 		options,
 		style,
 		isInverted,
+		children: [],
 	}
 }
 
@@ -163,7 +169,10 @@ function toggleButton(idFn, index) {
 }
 
 function place(page, row, column, control) {
-	page.controls[`${row}/${column}`] = control
+	const rowKey = String(row)
+	const columnKey = String(column)
+	if (!page.controls[rowKey]) page.controls[rowKey] = {}
+	page.controls[rowKey][columnKey] = control
 }
 
 function createPage(name, gridSize) {
@@ -853,10 +862,14 @@ function wrapConfig(pages) {
 	return {
 		version: 4,
 		type: 'full',
+		pages,
 		instances: {
 			[INSTANCE_ID]: createInstance(),
 		},
-		pages,
+		triggers: {},
+		custom_variables: {},
+		surfaces: {},
+		surfaceGroups: {},
 	}
 }
 
