@@ -1,21 +1,34 @@
 {
 	"name": "companion-module-twebcast-api",
 	"version": "0.1.0",
-	"main": "src/index.js",
+	"main": "src/main.js",
+	"type": "module",
 	"scripts": {
 		"format": "prettier -w .",
-		"package": "companion-module-build"
+		"package": "companion-module-build",
+		"check": "companion-module-check",
+		"test": "node --test test/*.test.js",
+		"generate:templates": "node scripts/generate-templates.js"
 	},
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/bitfocus/companion-module-twebcast-api.git"
+		"url": "git+https://github.com/twebcast/companion-module-twebcast-api.git"
+	},
+	"bugs": {
+		"url": "https://github.com/twebcast/companion-module-twebcast-api/issues"
+	},
+	"engines": {
+		"node": "^22.22 || ^26.5",
+		"yarn": "^4"
 	},
 	"dependencies": {
-		"@companion-module/base": "~1.7.0"
+		"@companion-module/base": "~2.2.2"
 	},
 	"devDependencies": {
-		"@companion-module/tools": "^1.4.2"
+		"@companion-module/tools": "^3.2.2",
+		"prettier": "^3.9.9"
 	},
-	"prettier": "@companion-module/tools/.prettierrc.json"
+	"prettier": "@companion-module/tools/.prettierrc.json",
+	"packageManager": "yarn@4.18.1"
 }
