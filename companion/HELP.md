@@ -15,7 +15,7 @@ This module is built for **Companion 5.1+**. It polls the connected event and ex
    - **Custom URL** — shown only when Custom is selected
 5. Paste the Event ID and API key.
 6. Leave the poll interval at `1000` ms unless you need a slower or faster refresh (`500`–`10000` ms).
-7. Drag presets from **Show control**, **Event buttons**, and **Maintenance** onto your Stream Deck.
+7. Drag presets from **Show control**, **Event buttons**, **Screen controls**, and **Maintenance** onto your Stream Deck.
 
 The connection status becomes **OK** only after the first successful poll.
 
@@ -49,10 +49,14 @@ Track dropdowns are filled from `GET /navigation/get-tracks`. The default track 
 
 Configured actions/toggles come from `GET /action/get-all`.
 
-### Screen controls
+### Screen controls (screen tracks only)
 
-- Play/pause toggle (screen tracks)
-- Attach toggle (screen tracks)
+- Play/pause toggle
+- Attach toggle
+- Move up (`PUT /navigation/track/:trackId/move-up`)
+- Move down (`PUT /navigation/track/:trackId/move-down`)
+
+These actions use a **screen-track** dropdown. They never target participant tracks.
 
 ### Maintenance
 
@@ -106,4 +110,5 @@ Known server-side issue: events with fewer than 2 tracks can make `get-tracks` f
 
 - **Show control:** Previous, Next, and a current-slot display (`$(twebcast:main_slot)/$(twebcast:main_slot_count)` plus the slot name).
 - **Event buttons:** Action 1–3, Toggle 1–3 (with on/off feedback), E-meeting.
+- **Screen controls:** Play/pause, attach, move up, and move down (default screen track).
 - **Maintenance:** Reload participants / screens / all.

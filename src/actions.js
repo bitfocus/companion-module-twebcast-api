@@ -22,7 +22,7 @@ export function UpdateActions(self) {
 	const screenTrackField = trackOption(self, {
 		types: ['screen'],
 		emptyLabel: 'Waiting for screen tracks…',
-		tooltip: 'Screen tracks only. Play/pause and attach apply to the selected screen.',
+		tooltip: 'Screen tracks only. Play/pause, attach, and move up/down apply to the selected screen.',
 	})
 
 	self.setActionDefinitions({
@@ -114,6 +114,20 @@ export function UpdateActions(self) {
 			options: [screenTrackField],
 			callback: async (action) => {
 				await self.runTrackCommand('attachToggle', action.options.trackId)
+			},
+		},
+		screen_move_up: {
+			name: 'Screen: Move up',
+			options: [screenTrackField],
+			callback: async (action) => {
+				await self.runTrackCommand('moveUp', action.options.trackId)
+			},
+		},
+		screen_move_down: {
+			name: 'Screen: Move down',
+			options: [screenTrackField],
+			callback: async (action) => {
+				await self.runTrackCommand('moveDown', action.options.trackId)
 			},
 		},
 		reload_participants: {

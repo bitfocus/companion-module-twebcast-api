@@ -89,6 +89,14 @@ export class ApiClient {
 		return this.send({ method: 'PUT', path: this.eventPath(`/navigation/track/${trackId}/attach-toggle`) })
 	}
 
+	moveUp(trackId) {
+		return this.send({ method: 'PUT', path: this.eventPath(`/navigation/track/${trackId}/move-up`) })
+	}
+
+	moveDown(trackId) {
+		return this.send({ method: 'PUT', path: this.eventPath(`/navigation/track/${trackId}/move-down`) })
+	}
+
 	runAction(button) {
 		return this.send({ method: 'PUT', path: this.eventPath(`/action/action${button}`) })
 	}

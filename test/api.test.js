@@ -144,6 +144,30 @@ describe('ApiClient', () => {
 		)
 	})
 
+	it('sends screen move-up and move-down as PUT with no body', async () => {
+		const calls = []
+		const client = new ApiClient({
+			baseUrl: 'https://live.twebcast.com',
+			eventId: 'abc12',
+			apiKey: 'key',
+			fetchImpl: async (url, options) => {
+				calls.push({ url, options })
+				return jsonResponse(200, { success: true })
+			},
+		})
+
+		const trackId = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
+		await client.moveUp(trackId)
+		await client.moveDown(trackId)
+
+		assert.equal(calls[0].url, `https://live.twebcast.com/api/public/event/abc12/navigation/track/${trackId}/move-up`)
+		assert.equal(calls[0].options.method, 'PUT')
+		assert.equal(calls[0].options.body, undefined)
+		assert.equal(calls[1].url, `https://live.twebcast.com/api/public/event/abc12/navigation/track/${trackId}/move-down`)
+		assert.equal(calls[1].options.method, 'PUT')
+		assert.equal(calls[1].options.body, undefined)
+	})
+
 	it('sends goto-slot with a numeric slot body', async () => {
 		let captured
 		const client = new ApiClient({

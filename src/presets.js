@@ -10,6 +10,7 @@ const TOGGLE_ON_BG = combineRgb(0, 150, 70)
 const MEET_BG = combineRgb(20, 80, 120)
 const MEET_ON_BG = combineRgb(0, 120, 180)
 const MAINT_BG = combineRgb(110, 50, 20)
+const SCREEN_BG = combineRgb(55, 35, 95)
 
 function buttonPreset({ name, text, bgcolor, actionId, options = {}, feedbacks = [] }) {
 	return {
@@ -40,6 +41,7 @@ function buttonPreset({ name, text, bgcolor, actionId, options = {}, feedbacks =
 
 export function UpdatePresets(self) {
 	const defaultTrackId = self.getDefaultTrackId() || ''
+	const defaultScreenTrackId = self.getDefaultTrackId(['screen']) || ''
 
 	const presets = {
 		prev_slot: buttonPreset({
@@ -138,6 +140,34 @@ export function UpdatePresets(self) {
 				},
 			],
 		}),
+		screen_play_toggle: buttonPreset({
+			name: 'Screen play/pause',
+			text: 'Screen\nplay/pause',
+			bgcolor: SCREEN_BG,
+			actionId: 'screen_play_toggle',
+			options: { trackId: defaultScreenTrackId },
+		}),
+		screen_attach_toggle: buttonPreset({
+			name: 'Screen attach',
+			text: 'Screen\nattach',
+			bgcolor: SCREEN_BG,
+			actionId: 'screen_attach_toggle',
+			options: { trackId: defaultScreenTrackId },
+		}),
+		screen_move_up: buttonPreset({
+			name: 'Screen: Move up',
+			text: 'Screen\n▲ Up',
+			bgcolor: SCREEN_BG,
+			actionId: 'screen_move_up',
+			options: { trackId: defaultScreenTrackId },
+		}),
+		screen_move_down: buttonPreset({
+			name: 'Screen: Move down',
+			text: 'Screen\n▼ Down',
+			bgcolor: SCREEN_BG,
+			actionId: 'screen_move_down',
+			options: { trackId: defaultScreenTrackId },
+		}),
 		reload_participants: buttonPreset({
 			name: 'Reload participants',
 			text: 'Reload\nparticipants',
@@ -188,6 +218,25 @@ export function UpdatePresets(self) {
 					type: 'simple',
 					name: 'Toggles',
 					presets: ['toggle_1', 'toggle_2', 'toggle_3', 'emeeting'],
+				},
+			],
+		},
+		{
+			id: 'screen_controls',
+			name: 'Screen controls',
+			description: 'Play/pause, attach, and move the selected screen track. Screen tracks only.',
+			definitions: [
+				{
+					id: 'screen_playback',
+					type: 'simple',
+					name: 'Playback',
+					presets: ['screen_play_toggle', 'screen_attach_toggle'],
+				},
+				{
+					id: 'screen_move',
+					type: 'simple',
+					name: 'Move',
+					presets: ['screen_move_up', 'screen_move_down'],
 				},
 			],
 		},

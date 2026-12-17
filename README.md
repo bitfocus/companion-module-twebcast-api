@@ -56,9 +56,9 @@ yarn format      # prettier
 
 ## v1 scope
 
-Included: next/previous/goto slot, action 1–3, toggle 1–3, e-meeting, screen play/pause and attach, reloads, refresh now, boolean feedbacks, variables, and sectioned presets.
+Included: next/previous/goto slot, action 1–3, toggle 1–3, e-meeting, screen play/pause, attach, move up, and move down, reloads, refresh now, boolean feedbacks, variables, and sectioned presets.
 
-Not included: `reset-event` (destructive), screen playing/attached/connected feedbacks, screen move up/down, Bitfocus module store publishing.
+Not included: `reset-event` (destructive), screen playing/attached/connected feedbacks, Bitfocus module store publishing.
 
 ## License
 
