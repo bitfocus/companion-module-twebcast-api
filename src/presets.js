@@ -12,14 +12,14 @@ const MEET_ON_BG = combineRgb(0, 120, 180)
 const MAINT_BG = combineRgb(110, 50, 20)
 const SCREEN_BG = combineRgb(55, 35, 95)
 
-function buttonPreset({ name, text, bgcolor, actionId, options = {}, feedbacks = [] }) {
+function buttonPreset({ name, text, bgcolor, color, actionId, options = {}, feedbacks = [] }) {
 	return {
 		type: 'simple',
 		name,
 		style: {
 			text,
 			size: '14',
-			color: WHITE,
+			color: color ?? WHITE,
 			bgcolor: bgcolor ?? BLACK,
 		},
 		steps: [
@@ -186,6 +186,148 @@ export function UpdatePresets(self) {
 			bgcolor: MAINT_BG,
 			actionId: 'reload_all',
 		}),
+		dyn_participant_prev: buttonPreset({
+			name: 'Main participant previous',
+			text: '◀ Part',
+			bgcolor: NAV_BG,
+			actionId: 'main_participant_step',
+			options: { direction: 'previous' },
+		}),
+		dyn_participant_next: buttonPreset({
+			name: 'Main participant next',
+			text: 'Part ▶',
+			bgcolor: NAV_BG,
+			actionId: 'main_participant_step',
+			options: { direction: 'next' },
+		}),
+		dyn_participant_slot: buttonPreset({
+			name: 'Main participant current slot',
+			text: '$(twebcast:main_participant_current_slot)/$(twebcast:main_participant_slot_count)\n$(twebcast:main_participant_track_name)',
+			bgcolor: INFO_BG,
+		}),
+		dyn_screen_prev: buttonPreset({
+			name: 'Main screen previous',
+			text: '◀ Scr',
+			bgcolor: SCREEN_BG,
+			actionId: 'main_screen_step',
+			options: { direction: 'previous' },
+		}),
+		dyn_screen_next: buttonPreset({
+			name: 'Main screen next',
+			text: 'Scr ▶',
+			bgcolor: SCREEN_BG,
+			actionId: 'main_screen_step',
+			options: { direction: 'next' },
+		}),
+		dyn_screen_play: buttonPreset({
+			name: 'Main screen play/pause',
+			text: 'Play/\nPause',
+			bgcolor: SCREEN_BG,
+			actionId: 'main_screen_play_toggle',
+		}),
+		dyn_screen_attach: buttonPreset({
+			name: 'Main screen attach',
+			text: 'Screen\nmode',
+			bgcolor: SCREEN_BG,
+			actionId: 'main_screen_attach_toggle',
+		}),
+		dyn_screen_up: buttonPreset({
+			name: 'Main screen move up',
+			text: 'Screen\n▲ Up',
+			bgcolor: SCREEN_BG,
+			actionId: 'main_screen_move_vertical',
+			options: { direction: 'up' },
+		}),
+		dyn_screen_down: buttonPreset({
+			name: 'Main screen move down',
+			text: 'Screen\n▼ Down',
+			bgcolor: SCREEN_BG,
+			actionId: 'main_screen_move_vertical',
+			options: { direction: 'down' },
+		}),
+		dyn_participant_slot_1: buttonPreset({
+			name: 'Main participant slot 1',
+			text: '$(twebcast:participant_slot_1_name)',
+			bgcolor: combineRgb(238, 165, 201),
+			color: BLACK,
+			actionId: 'main_participant_goto_slot_index',
+			options: { index: 1 },
+			feedbacks: [
+				{
+					feedbackId: 'main_participant_slot_index_exists',
+					options: { index: 1 },
+					isInverted: true,
+					style: { bgcolor: combineRgb(20, 20, 20), color: combineRgb(68, 68, 68) },
+				},
+				{
+					feedbackId: 'main_participant_slot_index_active',
+					options: { index: 1 },
+					style: { bgcolor: combineRgb(238, 165, 201), color: BLACK },
+				},
+			],
+		}),
+		dyn_screen_slot_1: buttonPreset({
+			name: 'Main screen slot 1',
+			text: '$(twebcast:screen_slot_1_name)',
+			bgcolor: combineRgb(165, 216, 243),
+			color: BLACK,
+			actionId: 'main_screen_goto_slot_index',
+			options: { index: 1 },
+			feedbacks: [
+				{
+					feedbackId: 'main_screen_slot_index_exists',
+					options: { index: 1 },
+					isInverted: true,
+					style: { bgcolor: combineRgb(20, 20, 20), color: combineRgb(68, 68, 68) },
+				},
+				{
+					feedbackId: 'main_screen_slot_index_active',
+					options: { index: 1 },
+					style: { bgcolor: combineRgb(165, 216, 243), color: BLACK },
+				},
+			],
+		}),
+		dyn_action_1: buttonPreset({
+			name: 'Event action 1',
+			text: '$(twebcast:action_1_name)',
+			bgcolor: ACTION_BG,
+			actionId: 'event_action_trigger_index',
+			options: { index: 1 },
+			feedbacks: [
+				{
+					feedbackId: 'event_action_index_exists',
+					options: { index: 1 },
+					isInverted: true,
+					style: { bgcolor: combineRgb(20, 20, 20), color: combineRgb(68, 68, 68) },
+				},
+			],
+		}),
+		dyn_toggle_1: buttonPreset({
+			name: 'Event toggle 1',
+			text: '$(twebcast:toggle_1_name)',
+			bgcolor: TOGGLE_BG,
+			actionId: 'event_toggle_set_index',
+			options: { index: 1, mode: 'toggle' },
+			feedbacks: [
+				{
+					feedbackId: 'event_toggle_index_exists',
+					options: { index: 1 },
+					isInverted: true,
+					style: { bgcolor: combineRgb(20, 20, 20), color: combineRgb(68, 68, 68) },
+				},
+				{
+					feedbackId: 'event_toggle_index_active',
+					options: { index: 1 },
+					style: { bgcolor: TOGGLE_ON_BG, color: WHITE },
+				},
+			],
+		}),
+		dyn_refresh: buttonPreset({
+			name: 'Refresh event data',
+			text: 'Refresh',
+			bgcolor: MAINT_BG,
+			actionId: 'refresh_event_data',
+		}),
 	}
 
 	const structure = [
@@ -237,6 +379,39 @@ export function UpdatePresets(self) {
 					type: 'simple',
 					name: 'Move',
 					presets: ['screen_move_up', 'screen_move_down'],
+				},
+			],
+		},
+		{
+			id: 'dynamic_templates',
+			name: 'Dynamic templates',
+			description:
+				'Main-track controls that follow whatever event is connected. Used by the ready-made Stream Deck .companionconfig templates.',
+			definitions: [
+				{
+					id: 'dynamic_participant',
+					type: 'simple',
+					name: 'Main participant',
+					presets: ['dyn_participant_prev', 'dyn_participant_next', 'dyn_participant_slot'],
+				},
+				{
+					id: 'dynamic_screen',
+					type: 'simple',
+					name: 'Main screen',
+					presets: [
+						'dyn_screen_prev',
+						'dyn_screen_next',
+						'dyn_screen_play',
+						'dyn_screen_attach',
+						'dyn_screen_up',
+						'dyn_screen_down',
+					],
+				},
+				{
+					id: 'dynamic_event',
+					type: 'simple',
+					name: 'Indexed event buttons',
+					presets: ['dyn_participant_slot_1', 'dyn_screen_slot_1', 'dyn_action_1', 'dyn_toggle_1', 'dyn_refresh'],
 				},
 			],
 		},

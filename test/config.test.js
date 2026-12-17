@@ -25,3 +25,21 @@ describe('validateConnectionConfig poll clamp', () => {
 		)
 	})
 })
+
+describe('imported template config fields', () => {
+	it('accepts baseUrl, pollIntervalSec, and apiKey on the config object', () => {
+		const result = validateConnectionConfig(
+			{
+				baseUrl: 'https://live.twebcast.com',
+				eventId: 'abc12',
+				apiKey: 'from-config',
+				pollIntervalSec: 3,
+			},
+			{},
+		)
+		assert.equal(result.ok, true)
+		assert.equal(result.baseUrl, 'https://live.twebcast.com')
+		assert.equal(result.apiKey, 'from-config')
+		assert.equal(result.pollInterval, 3000)
+	})
+})

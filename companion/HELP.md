@@ -15,9 +15,22 @@ This module is built for **Companion 5.1+**. It polls the connected event and ex
    - **Custom URL** — shown only when Custom is selected
 5. Paste the Event ID and API key.
 6. Leave the poll interval at `1000` ms unless you need a slower or faster refresh (`500`–`10000` ms).
-7. Drag presets from **Show control**, **Event buttons**, **Screen controls**, and **Maintenance** onto your Stream Deck.
+7. Drag presets from **Show control**, **Event buttons**, **Screen controls**, **Dynamic templates**, and **Maintenance** onto your Stream Deck, **or import a ready-made layout** from this module’s `templates/` folder (see below).
 
 The connection status becomes **OK** only after the first successful poll.
+
+## Import a Stream Deck template
+
+Use these when you want every button on the deck to follow whatever event is connected, with **no hardcoded track or slot UUIDs**.
+
+1. In Companion open **Import / Export → Import**.
+2. Choose one of:
+   - `templates/twebcast-streamdeck-xl.companionconfig` — Stream Deck XL (4×8, 5 pages)
+   - `templates/twebcast-streamdeck-small.companionconfig` — 3×5 layout (6 pages)
+3. Import the **twebcast** connection and the pages.
+4. Open the connection and set **Event ID** and **API key** only.
+
+Slot names, the current-slot highlight, unused/dimmed buttons, and action/toggle labels all update from `get-tracks` and `action/get-all`.
 
 ## API key
 
@@ -58,12 +71,23 @@ Configured actions/toggles come from `GET /action/get-all`.
 
 These actions use a **screen-track** dropdown. They never target participant tracks.
 
+### Dynamic main-track controls (for imported templates)
+
+These resolve the **main participant** track (`type === "participant"` and `isMain`, else the first participant) and the **main screen** track (`type === "screen"` and `isMain`, else the first screen). They never store UUIDs in the button config.
+
+- Main participant: jump to slot #N, next/previous
+- Main screen: jump to slot #N, next/previous, move up/down, play/pause, attach
+- Event action #N, event toggle #N (toggle / set on / set off)
+- Refresh event data
+
+If the track or index does not exist, the action logs a warning and does nothing.
+
 ### Maintenance
 
 - Reload participants
 - Reload screens
 - Reload all
-- Refresh state now
+- Refresh state now / Refresh event data
 
 `reset-event` is **not** included. It shuts the event down.
 
@@ -75,24 +99,37 @@ These actions use a **screen-track** dropdown. They never target participant tra
 - E-meeting is running
 - Last command succeeded
 - Last command failed
+- Main participant / screen slot #N is active
+- Main participant / screen slot #N exists
+- Event action #N exists
+- Event toggle #N exists / is on
 
 ## Variables
 
 Use the connection shortname `twebcast`, for example `$(twebcast:main_slot)`.
 
-| Variable                      | Meaning                                                            |
-| ----------------------------- | ------------------------------------------------------------------ |
-| `main_slot`                   | Current slot on the main participant track (1-based)               |
-| `main_slot_name`              | Name of that slot                                                  |
-| `main_slot_count`             | Number of slots on the main participant track                      |
-| `main_next_slot_name`         | Name of the next slot                                              |
-| `track_<id>_name`             | Track name (`<id>` is the track UUID with hyphens replaced by `_`) |
-| `track_<id>_slot`             | Current slot on that track                                         |
-| `track_<id>_slot_name`        | Current slot name on that track                                    |
-| `toggle1` `toggle2` `toggle3` | `true` / `false`                                                   |
-| `emeeting_running`            | `true` / `false`                                                   |
-| `last_result`                 | `ok` or `failed`                                                   |
-| `connection`                  | Companion connection status                                        |
+| Variable                                        | Meaning                                                            |
+| ----------------------------------------------- | ------------------------------------------------------------------ |
+| `main_slot`                                     | Current slot on the main participant track (1-based)               |
+| `main_slot_name`                                | Name of that slot                                                  |
+| `main_slot_count`                               | Number of slots on the main participant track                      |
+| `main_next_slot_name`                           | Name of the next slot                                              |
+| `track_<id>_name`                               | Track name (`<id>` is the track UUID with hyphens replaced by `_`) |
+| `track_<id>_slot`                               | Current slot on that track                                         |
+| `track_<id>_slot_name`                          | Current slot name on that track                                    |
+| `toggle1` `toggle2` `toggle3`                   | `true` / `false`                                                   |
+| `event_id`                                      | Configured Event ID                                                |
+| `main_participant_track_name`                   | Main participant track name                                        |
+| `main_participant_current_slot` / `_slot_count` | Current slot and count                                             |
+| `main_screen_track_name`                        | Main screen track name                                             |
+| `main_screen_current_slot` / `_slot_count`      | Current slot and count                                             |
+| `participant_slot_1_name` … `_26_name`          | Slot names on the main participant track (empty if unused)         |
+| `screen_slot_1_name` … `_26_name`               | Slot names on the main screen track (empty if unused)              |
+| `action_1_name` … `action_7_name`               | Event action labels (empty if unused)                              |
+| `toggle_1_name` / `toggle_1_state` … `_7_`      | `Toggle N` and `ON`/`OFF`/`""`                                     |
+| `emeeting_running`                              | `true` / `false`                                                   |
+| `last_result`                                   | `ok` or `failed`                                                   |
+| `connection`                                    | Companion connection status                                        |
 
 ## Connection status
 
@@ -111,4 +148,5 @@ Known server-side issue: events with fewer than 2 tracks can make `get-tracks` f
 - **Show control:** Previous, Next, and a current-slot display (`$(twebcast:main_slot)/$(twebcast:main_slot_count)` plus the slot name).
 - **Event buttons:** Action 1–3, Toggle 1–3 (with on/off feedback), E-meeting.
 - **Screen controls:** Play/pause, attach, move up, and move down (default screen track).
+- **Dynamic templates:** Main-track next/prev, screen play/attach/move, indexed slot 1, action 1, toggle 1, refresh.
 - **Maintenance:** Reload participants / screens / all.

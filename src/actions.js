@@ -1,5 +1,37 @@
-import { ACTION_BUTTONS, TOGGLE_BUTTONS } from './constants.js'
+import {
+	ACTION_BUTTONS,
+	INDEX_OPTION_MAX,
+	INDEX_OPTION_MIN,
+	INDEXED_ACTION_COUNT,
+	INDEXED_SLOT_COUNT,
+	INDEXED_TOGGLE_COUNT,
+	TOGGLE_BUTTONS,
+} from './constants.js'
 import { trackChoices } from './state.js'
+
+function indexOption({ label, tooltip, max = INDEX_OPTION_MAX } = {}) {
+	return {
+		id: 'index',
+		type: 'number',
+		label: label || 'Index (1-based)',
+		default: 1,
+		min: INDEX_OPTION_MIN,
+		max,
+		step: 1,
+		clampValues: true,
+		tooltip: tooltip || '1-based index. No-op with a warning if that item does not exist.',
+	}
+}
+
+function directionOption(choices, defaultId) {
+	return {
+		id: 'direction',
+		type: 'dropdown',
+		label: 'Direction',
+		default: defaultId,
+		choices,
+	}
+}
 
 function trackOption(self, { types, emptyLabel, tooltip } = {}) {
 	const choices = trackChoices(self.state.tracks, { types, emptyLabel })
@@ -156,6 +188,154 @@ export function UpdateActions(self) {
 			options: [],
 			callback: async () => {
 				await self.pollNow()
+			},
+		},
+		refresh_event_data: {
+			name: 'Refresh event data',
+			options: [],
+			callback: async () => {
+				await self.pollNow()
+			},
+		},
+		main_participant_goto_slot_index: {
+			name: 'Main participant: Jump to slot #N',
+			options: [
+				indexOption({
+					label: 'Slot index (1-based)',
+					max: INDEX_OPTION_MAX,
+					tooltip: `Jump to slot N on the main participant track (templates use 1–${INDEXED_SLOT_COUNT}).`,
+				}),
+			],
+			callback: async (action) => {
+				await self.runIndexedGoto('participant', action.options.index)
+			},
+		},
+		main_participant_step: {
+			name: 'Main participant: Next / Previous slot',
+			options: [
+				directionOption(
+					[
+						{ id: 'next', label: 'Next' },
+						{ id: 'previous', label: 'Previous' },
+					],
+					'next',
+				),
+			],
+			callback: async (action) => {
+				const method = action.options.direction === 'previous' ? 'movePrevious' : 'moveNext'
+				await self.runIndexedTrackCommand('participant', method)
+			},
+		},
+		main_screen_goto_slot_index: {
+			name: 'Main screen: Jump to slot #N',
+			options: [
+				indexOption({
+					label: 'Slot index (1-based)',
+					tooltip: `Jump to slot N on the main screen track (templates use 1–${INDEXED_SLOT_COUNT}).`,
+				}),
+			],
+			callback: async (action) => {
+				await self.runIndexedGoto('screen', action.options.index)
+			},
+		},
+		main_screen_step: {
+			name: 'Main screen: Next / Previous slot',
+			options: [
+				directionOption(
+					[
+						{ id: 'next', label: 'Next' },
+						{ id: 'previous', label: 'Previous' },
+					],
+					'next',
+				),
+			],
+			callback: async (action) => {
+				const method = action.options.direction === 'previous' ? 'movePrevious' : 'moveNext'
+				await self.runIndexedTrackCommand('screen', method)
+			},
+		},
+		main_screen_move_vertical: {
+			name: 'Main screen: Move up / down',
+			options: [
+				directionOption(
+					[
+						{ id: 'up', label: 'Up' },
+						{ id: 'down', label: 'Down' },
+					],
+					'up',
+				),
+			],
+			callback: async (action) => {
+				const method = action.options.direction === 'down' ? 'moveDown' : 'moveUp'
+				await self.runIndexedTrackCommand('screen', method)
+			},
+		},
+		main_screen_play_toggle: {
+			name: 'Main screen: Toggle play/pause',
+			options: [],
+			callback: async () => {
+				await self.runIndexedTrackCommand('screen', 'playToggle')
+			},
+		},
+		main_screen_attach_toggle: {
+			name: 'Main screen: Toggle attach to participant',
+			options: [],
+			callback: async () => {
+				await self.runIndexedTrackCommand('screen', 'attachToggle')
+			},
+		},
+		event_action_trigger_index: {
+			name: 'Event action: Trigger #N',
+			options: [
+				indexOption({
+					label: 'Action index (1-based)',
+					tooltip: `Trigger event action N (templates use 1–${INDEXED_ACTION_COUNT}).`,
+				}),
+			],
+			callback: async (action) => {
+				await self.runIndexedEventAction(action.options.index)
+			},
+		},
+		event_toggle_set_index: {
+			name: 'Event toggle: Toggle / Set #N',
+			options: [
+				indexOption({
+					label: 'Toggle index (1-based)',
+					tooltip: `Operate event toggle N (templates use 1–${INDEXED_TOGGLE_COUNT}).`,
+				}),
+				{
+					id: 'mode',
+					type: 'dropdown',
+					label: 'Mode',
+					default: 'toggle',
+					choices: [
+						{ id: 'toggle', label: 'Toggle' },
+						{ id: 'on', label: 'Set ON' },
+						{ id: 'off', label: 'Set OFF' },
+					],
+				},
+			],
+			callback: async (action) => {
+				await self.runIndexedEventToggle(action.options.index, action.options.mode)
+			},
+		},
+		emeeting_set: {
+			name: 'E-meeting: Set',
+			options: [
+				{
+					id: 'mode',
+					type: 'dropdown',
+					label: 'Mode',
+					default: 'toggle',
+					choices: [
+						{ id: 'toggle', label: 'Toggle' },
+						{ id: 'on', label: 'Start' },
+						{ id: 'off', label: 'Stop' },
+					],
+				},
+			],
+			callback: async (action) => {
+				await self.runEmeetingSet(action.options.mode)
 			},
 		},
 	})

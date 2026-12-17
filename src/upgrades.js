@@ -4,15 +4,21 @@ export const UpgradeScripts = [
 		const secrets = { ...(props.secrets || {}) }
 		let changed = false
 
-		if (config.apiUrl && !config.environment) {
-			if (config.apiUrl === 'https://live.twebcast.com') {
+		const legacyUrl = config.apiUrl || config.baseUrl
+		if (legacyUrl && !config.environment) {
+			if (legacyUrl === 'https://live.twebcast.com') {
 				config.environment = 'live'
-			} else if (config.apiUrl === 'https://stage.twebcast.com') {
+			} else if (legacyUrl === 'https://stage.twebcast.com') {
 				config.environment = 'stage'
 			} else {
 				config.environment = 'custom'
-				config.customUrl = config.devApiUrl || config.apiUrl
+				config.customUrl = config.devApiUrl || legacyUrl
 			}
+			changed = true
+		}
+
+		if (config.pollInterval == null && config.pollIntervalSec != null) {
+			config.pollInterval = Number(config.pollIntervalSec) * 1000
 			changed = true
 		}
 

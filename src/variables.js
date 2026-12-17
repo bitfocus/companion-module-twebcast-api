@@ -1,5 +1,16 @@
-import { TOGGLE_BUTTONS } from './constants.js'
-import { currentSlotName, nextSlotName, pickMainParticipantTrack } from './state.js'
+import { INDEXED_ACTION_COUNT, INDEXED_SLOT_COUNT, INDEXED_TOGGLE_COUNT, TOGGLE_BUTTONS } from './constants.js'
+import {
+	actionKey,
+	currentSlotName,
+	formatActionName,
+	formatToggleName,
+	getMainParticipantTrack,
+	getMainScreenTrack,
+	getSlotAtIndex,
+	nextSlotName,
+	pickMainParticipantTrack,
+	toggleKey,
+} from './state.js'
 import { sanitizeVariableId } from './utils.js'
 
 export function trackVariablePrefix(track, index) {
@@ -9,16 +20,39 @@ export function trackVariablePrefix(track, index) {
 
 export function buildVariableDefinitions(state) {
 	const definitions = {
+		event_id: { name: 'Configured event ID' },
 		main_slot: { name: 'Main participant track current slot (1-based)' },
 		main_slot_name: { name: 'Main participant track current slot name' },
 		main_slot_count: { name: 'Main participant track slot count' },
 		main_next_slot_name: { name: 'Main participant track next slot name' },
+		main_participant_track_name: { name: 'Main participant track name' },
+		main_participant_current_slot: { name: 'Main participant track current slot (1-based)' },
+		main_participant_slot_count: { name: 'Main participant track slot count' },
+		main_screen_track_name: { name: 'Main screen track name' },
+		main_screen_current_slot: { name: 'Main screen track current slot (1-based)' },
+		main_screen_slot_count: { name: 'Main screen track slot count' },
 		toggle1: { name: 'Toggle 1 is on' },
 		toggle2: { name: 'Toggle 2 is on' },
 		toggle3: { name: 'Toggle 3 is on' },
 		emeeting_running: { name: 'E-meeting is running' },
 		last_result: { name: 'Last command result (ok or failed)' },
 		connection: { name: 'Connection status' },
+	}
+
+	for (let index = 1; index <= INDEXED_SLOT_COUNT; index++) {
+		definitions[`participant_slot_${index}_name`] = {
+			name: `Main participant slot ${index} name`,
+		}
+		definitions[`screen_slot_${index}_name`] = { name: `Main screen slot ${index} name` }
+	}
+
+	for (let index = 1; index <= INDEXED_ACTION_COUNT; index++) {
+		definitions[`action_${index}_name`] = { name: `Event action ${index} name` }
+	}
+
+	for (let index = 1; index <= INDEXED_TOGGLE_COUNT; index++) {
+		definitions[`toggle_${index}_name`] = { name: `Event toggle ${index} name` }
+		definitions[`toggle_${index}_state`] = { name: `Event toggle ${index} state (ON/OFF)` }
 	}
 
 	;(state.tracks || []).forEach((track, index) => {
@@ -32,13 +66,22 @@ export function buildVariableDefinitions(state) {
 	return definitions
 }
 
-export function buildVariableValues(state) {
+export function buildVariableValues(state, config = {}) {
 	const main = pickMainParticipantTrack(state.tracks) || null
+	const participant = getMainParticipantTrack(state)
+	const screen = getMainScreenTrack(state)
 	const values = {
+		event_id: String(config.eventId ?? state.eventId ?? '').trim(),
 		main_slot: main?.slot ?? '',
 		main_slot_name: currentSlotName(main),
 		main_slot_count: main?.slots?.length ?? 0,
 		main_next_slot_name: nextSlotName(main),
+		main_participant_track_name: participant?.name ?? '',
+		main_participant_current_slot: participant?.slot ?? '',
+		main_participant_slot_count: participant?.slots?.length ?? 0,
+		main_screen_track_name: screen?.name ?? '',
+		main_screen_current_slot: screen?.slot ?? '',
+		main_screen_slot_count: screen?.slots?.length ?? 0,
 		emeeting_running: state.emeetingRunning ? 'true' : 'false',
 		last_result: state.lastResult ?? '',
 		connection: state.connection ?? '',
@@ -46,6 +89,25 @@ export function buildVariableValues(state) {
 
 	for (const button of TOGGLE_BUTTONS) {
 		values[`toggle${button}`] = state.eventToggle?.[`toggle${button}`] ? 'true' : 'false'
+	}
+
+	for (let index = 1; index <= INDEXED_SLOT_COUNT; index++) {
+		const participantSlot = getSlotAtIndex(participant, index)
+		const screenSlot = getSlotAtIndex(screen, index)
+		values[`participant_slot_${index}_name`] = participantSlot ? String(participantSlot.name ?? '') : ''
+		values[`screen_slot_${index}_name`] = screenSlot ? String(screenSlot.name ?? '') : ''
+	}
+
+	for (let index = 1; index <= INDEXED_ACTION_COUNT; index++) {
+		const id = actionKey(index)
+		values[`action_${index}_name`] = (state.eventAction || []).includes(id) ? formatActionName(id) : ''
+	}
+
+	for (let index = 1; index <= INDEXED_TOGGLE_COUNT; index++) {
+		const key = toggleKey(index)
+		const present = !!(state.eventToggle && Object.prototype.hasOwnProperty.call(state.eventToggle, key))
+		values[`toggle_${index}_name`] = present ? formatToggleName(key) : ''
+		values[`toggle_${index}_state`] = present ? (state.eventToggle[key] ? 'ON' : 'OFF') : ''
 	}
 
 	;(state.tracks || []).forEach((track, index) => {

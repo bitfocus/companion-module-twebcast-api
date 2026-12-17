@@ -78,13 +78,35 @@ export function resolveBaseUrl(config) {
 	if (config?.environment === 'custom') {
 		return trimTrailingSlash(config.customUrl)
 	}
-	return ENVIRONMENTS[config?.environment] || ENVIRONMENTS.live
+	if (config?.environment && ENVIRONMENTS[config.environment]) {
+		return ENVIRONMENTS[config.environment]
+	}
+	if (config?.baseUrl) {
+		return trimTrailingSlash(config.baseUrl)
+	}
+	return ENVIRONMENTS.live
+}
+
+export function resolvePollInterval(config) {
+	if (config?.pollInterval != null && config.pollInterval !== '') {
+		return clampPollInterval(config.pollInterval)
+	}
+	if (config?.pollIntervalSec != null && config.pollIntervalSec !== '') {
+		return clampPollInterval(Number(config.pollIntervalSec) * 1000)
+	}
+	return clampPollInterval(DEFAULT_POLL_INTERVAL_MS)
+}
+
+export function resolveApiKey(config, secrets) {
+	const fromSecrets = String(secrets?.apiKey ?? '').trim()
+	if (fromSecrets) return fromSecrets
+	return String(config?.apiKey ?? '').trim()
 }
 
 export function validateConnectionConfig(config, secrets) {
 	const eventId = String(config?.eventId ?? '').trim()
-	const apiKey = String(secrets?.apiKey ?? '').trim()
-	const pollInterval = clampPollInterval(config?.pollInterval)
+	const apiKey = resolveApiKey(config, secrets)
+	const pollInterval = resolvePollInterval(config)
 	const baseUrl = resolveBaseUrl(config)
 
 	if (!eventId) {

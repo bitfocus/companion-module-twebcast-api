@@ -4,3 +4,4 @@ yarn.lock
 /pkg
 *.tgz
 node_modules
+templates/*.companionconfig

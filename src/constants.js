@@ -25,3 +25,10 @@ export const CONNECTION = {
 
 export const ACTION_BUTTONS = [1, 2, 3]
 export const TOGGLE_BUTTONS = [1, 2, 3]
+
+/** Fixed ranges so imported Stream Deck configs never break when an event has fewer slots/buttons. */
+export const INDEXED_SLOT_COUNT = 26
+export const INDEXED_ACTION_COUNT = 7
+export const INDEXED_TOGGLE_COUNT = 7
+export const INDEX_OPTION_MIN = 1
+export const INDEX_OPTION_MAX = 30

@@ -10,6 +10,12 @@ import {
 	applyCommandResult,
 	applyTrackPoll,
 	createInitialState,
+	getIndexedActionId,
+	getIndexedToggleKey,
+	getMainParticipantTrack,
+	getMainScreenTrack,
+	getSlotAtIndex,
+	parseIndex,
 	pickMainParticipantTrack,
 } from './state.js'
 import { UpgradeScripts } from './upgrades.js'
@@ -57,6 +63,7 @@ export default class TwebcastInstance extends InstanceBase {
 		this.stopPolling()
 
 		const validation = validateConnectionConfig(this.config, this.secrets)
+		this.state = { ...this.state, eventId: String(this.config.eventId ?? '').trim() }
 		if (!validation.ok) {
 			this.api = null
 			this.setConnectionStatus(InstanceStatus.BadConfig, validation.message)
@@ -71,6 +78,7 @@ export default class TwebcastInstance extends InstanceBase {
 		})
 		this.pollInterval = validation.pollInterval
 
+		this.state = { ...this.state, eventId: validation.eventId }
 		this.setConnectionStatus(InstanceStatus.Connecting, 'Waiting for first poll')
 		this.publishDefinitions(true)
 		this.log('info', `Connecting to ${validation.baseUrl} for event ${validation.eventId}`)
@@ -112,7 +120,7 @@ export default class TwebcastInstance extends InstanceBase {
 			UpdatePresets(this)
 		}
 
-		this.setVariableValues(buildVariableValues(this.state))
+		this.setVariableValues(buildVariableValues(this.state, this.config))
 		this.checkAllFeedbacks()
 	}
 
@@ -131,7 +139,7 @@ export default class TwebcastInstance extends InstanceBase {
 
 	recordCommandSuccess(payload) {
 		this.state = applyCommandResult(this.state, payload || { success: true })
-		this.setVariableValues(buildVariableValues(this.state))
+		this.setVariableValues(buildVariableValues(this.state, this.config))
 		this.checkAllFeedbacks()
 	}
 
@@ -192,7 +200,7 @@ export default class TwebcastInstance extends InstanceBase {
 					...this.state,
 					tracks: this.state.tracks.map((track) => (track.id === resolved ? { ...track, slot: payload.slot } : track)),
 				}
-				this.setVariableValues(buildVariableValues(this.state))
+				this.setVariableValues(buildVariableValues(this.state, this.config))
 				this.checkAllFeedbacks()
 			}
 			void this.pollNow()
@@ -231,5 +239,81 @@ export default class TwebcastInstance extends InstanceBase {
 		} else if (status === CONNECTION.connectionFailure && this.state.connection !== InstanceStatus.Ok) {
 			this.setConnectionStatus(InstanceStatus.ConnectionFailure, error.message)
 		}
+	}
+
+	warnNoOp(message) {
+		this.log('warn', message)
+	}
+
+	resolveIndexedTrack(kind) {
+		return kind === 'screen' ? getMainScreenTrack(this.state) : getMainParticipantTrack(this.state)
+	}
+
+	async runIndexedTrackCommand(kind, method, extra) {
+		const track = this.resolveIndexedTrack(kind)
+		if (!track) {
+			this.warnNoOp(`No main ${kind} track is available`)
+			return
+		}
+		await this.runTrackCommand(method, track.id, extra)
+	}
+
+	async runIndexedGoto(kind, index) {
+		const parsed = parseIndex(index)
+		if (!parsed) {
+			this.warnNoOp(`Invalid slot index: ${index}`)
+			return
+		}
+		const track = this.resolveIndexedTrack(kind)
+		if (!track) {
+			this.warnNoOp(`No main ${kind} track is available`)
+			return
+		}
+		const slot = getSlotAtIndex(track, parsed)
+		if (!slot) {
+			this.warnNoOp(`Main ${kind} track has no slot ${parsed}`)
+			return
+		}
+		await this.runTrackCommand('gotoSlot', track.id, Number(slot.id))
+	}
+
+	async runIndexedEventAction(index) {
+		const parsed = parseIndex(index)
+		if (!parsed) {
+			this.warnNoOp(`Invalid action index: ${index}`)
+			return
+		}
+		const actionId = getIndexedActionId(this.state, parsed)
+		if (!actionId) {
+			this.warnNoOp(`Event action ${parsed} is not configured`)
+			return
+		}
+		await this.runApiCommand('runAction', parsed)
+	}
+
+	async runIndexedEventToggle(index, mode = 'toggle') {
+		const parsed = parseIndex(index)
+		if (!parsed) {
+			this.warnNoOp(`Invalid toggle index: ${index}`)
+			return
+		}
+		const key = getIndexedToggleKey(this.state, parsed)
+		if (!key) {
+			this.warnNoOp(`Event toggle ${parsed} is not configured`)
+			return
+		}
+
+		const isOn = !!this.state.eventToggle[key]
+		if (mode === 'on' && isOn) return
+		if (mode === 'off' && !isOn) return
+
+		await this.runApiCommand('toggleButton', parsed)
+	}
+
+	async runEmeetingSet(mode = 'toggle') {
+		const running = !!this.state.emeetingRunning
+		if (mode === 'on' && running) return
+		if (mode === 'off' && !running) return
+		await this.runApiCommand('toggleEmeeting')
 	}
 }

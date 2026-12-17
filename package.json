@@ -7,7 +7,8 @@
 		"format": "prettier -w .",
 		"package": "companion-module-build",
 		"check": "companion-module-check",
-		"test": "node --test test/*.test.js"
+		"test": "node --test test/*.test.js",
+		"generate:templates": "node scripts/generate-templates.js"
 	},
 	"license": "MIT",
 	"repository": {

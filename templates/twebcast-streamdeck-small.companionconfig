@@ -1,0 +1,3187 @@
+{
+  "version": 4,
+  "type": "full",
+  "instances": {
+    "twebcast": {
+      "instance_type": "twebcast-api",
+      "sortOrder": 0,
+      "label": "twebcast",
+      "isFirstInit": false,
+      "config": {
+        "baseUrl": "https://live.twebcast.com",
+        "apiKey": "",
+        "eventId": "",
+        "pollIntervalSec": 3,
+        "requestTimeoutMs": 5000
+      },
+      "lastUpgradeIndex": 0,
+      "enabled": true
+    }
+  },
+  "pages": {
+    "1": {
+      "name": "Start Page",
+      "gridSize": {
+        "minRow": 0,
+        "maxRow": 2,
+        "minColumn": 0,
+        "maxColumn": 4
+      },
+      "controls": {
+        "0/0": {
+          "type": "pageup"
+        },
+        "1/0": {
+          "type": "button",
+          "style": {
+            "text": "Refresh",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 13178647
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0001",
+                    "action": "refresh_event_data",
+                    "instance": "twebcast",
+                    "options": {},
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/0": {
+          "type": "pagedown"
+        },
+        "0/1": {
+          "type": "button",
+          "style": {
+            "text": "Project\nActions",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 13178647
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0002",
+                    "action": "set_page",
+                    "instance": "internal",
+                    "options": {
+                      "controller_from_variable": false,
+                      "controller": "self",
+                      "controller_variable": "self",
+                      "page_from_variable": false,
+                      "page": 3,
+                      "page_variable": "1"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/2": {
+          "type": "button",
+          "style": {
+            "text": "Screen\nControls",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0003",
+                    "action": "set_page",
+                    "instance": "internal",
+                    "options": {
+                      "controller_from_variable": false,
+                      "controller": "self",
+                      "controller_variable": "self",
+                      "page_from_variable": false,
+                      "page": 6,
+                      "page_variable": "1"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/3": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:main_screen_current_slot)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/4": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:main_participant_current_slot)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/1": {
+          "type": "button",
+          "style": {
+            "text": "Actions/\nToggles",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10656969
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0004",
+                    "action": "set_page",
+                    "instance": "internal",
+                    "options": {
+                      "controller_from_variable": false,
+                      "controller": "self",
+                      "controller_variable": "self",
+                      "page_from_variable": false,
+                      "page": 4,
+                      "page_variable": "1"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/2": {
+          "type": "button",
+          "style": {
+            "text": "SCREEN\nSLOTS",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0005",
+                    "action": "set_page",
+                    "instance": "internal",
+                    "options": {
+                      "controller_from_variable": false,
+                      "controller": "self",
+                      "controller_variable": "self",
+                      "page_from_variable": false,
+                      "page": 5,
+                      "page_variable": "1"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/3": {
+          "type": "button",
+          "style": {
+            "text": "< PREV",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0006",
+                    "action": "main_screen_step",
+                    "instance": "twebcast",
+                    "options": {
+                      "direction": "previous"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/4": {
+          "type": "button",
+          "style": {
+            "text": "NEXT >",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0007",
+                    "action": "main_screen_step",
+                    "instance": "twebcast",
+                    "options": {
+                      "direction": "next"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/1": {
+          "type": "button",
+          "style": {
+            "text": "SCREEN\nMODE",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0008",
+                    "action": "main_screen_attach_toggle",
+                    "instance": "twebcast",
+                    "options": {},
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/2": {
+          "type": "button",
+          "style": {
+            "text": "PART.\nSLOTS",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0009",
+                    "action": "set_page",
+                    "instance": "internal",
+                    "options": {
+                      "controller_from_variable": false,
+                      "controller": "self",
+                      "controller_variable": "self",
+                      "page_from_variable": false,
+                      "page": 2,
+                      "page_variable": "1"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/3": {
+          "type": "button",
+          "style": {
+            "text": "< PREV",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0010",
+                    "action": "main_participant_step",
+                    "instance": "twebcast",
+                    "options": {
+                      "direction": "previous"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/4": {
+          "type": "button",
+          "style": {
+            "text": "NEXT >",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0011",
+                    "action": "main_participant_step",
+                    "instance": "twebcast",
+                    "options": {
+                      "direction": "next"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "2": {
+      "name": "Participant Position",
+      "gridSize": {
+        "minRow": 0,
+        "maxRow": 2,
+        "minColumn": 0,
+        "maxColumn": 4
+      },
+      "controls": {
+        "0/0": {
+          "type": "pageup"
+        },
+        "1/0": {
+          "type": "button",
+          "style": {
+            "text": "Home",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2236962
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0012",
+                    "action": "set_page",
+                    "instance": "internal",
+                    "options": {
+                      "controller_from_variable": false,
+                      "controller": "self",
+                      "controller_variable": "self",
+                      "page_from_variable": false,
+                      "page": 1,
+                      "page_variable": "1"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/0": {
+          "type": "pagedown"
+        },
+        "0/1": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_1_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0014",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 1
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0015",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 1
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0013",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 1
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/2": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_2_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0017",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 2
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0018",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 2
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0016",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 2
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/3": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_3_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0020",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 3
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0021",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 3
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0019",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 3
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/4": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_4_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0023",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 4
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0024",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 4
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0022",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 4
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/1": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_5_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0026",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 5
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0027",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 5
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0025",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 5
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/2": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_6_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0029",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 6
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0030",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 6
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0028",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 6
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/3": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_7_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0032",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 7
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0033",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 7
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0031",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 7
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/4": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_8_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0035",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 8
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0036",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 8
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0034",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 8
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/1": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_9_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0038",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 9
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0039",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 9
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0037",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 9
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/2": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_10_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0041",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 10
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0042",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 10
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0040",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 10
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/3": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_11_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0044",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 11
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0045",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 11
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0043",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 11
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/4": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:participant_slot_12_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 15640009
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0047",
+              "type": "main_participant_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 12
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0048",
+              "type": "main_participant_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 12
+              },
+              "style": {
+                "bgcolor": 15640009,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0046",
+                    "action": "main_participant_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 12
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "name": "Project Actions",
+      "gridSize": {
+        "minRow": 0,
+        "maxRow": 2,
+        "minColumn": 0,
+        "maxColumn": 4
+      },
+      "controls": {
+        "0/0": {
+          "type": "pageup"
+        },
+        "1/0": {
+          "type": "button",
+          "style": {
+            "text": "Home",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2236962
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0049",
+                    "action": "set_page",
+                    "instance": "internal",
+                    "options": {
+                      "controller_from_variable": false,
+                      "controller": "self",
+                      "controller_variable": "self",
+                      "page_from_variable": false,
+                      "page": 1,
+                      "page_variable": "1"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/0": {
+          "type": "pagedown"
+        },
+        "0/1": {
+          "type": "button",
+          "style": {
+            "text": "Reload\nAll",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 13178647
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0050",
+                    "action": "reload_all",
+                    "instance": "twebcast",
+                    "options": {},
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/2": {
+          "type": "button",
+          "style": {
+            "text": "Reload\nScreens",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 13178647
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0051",
+                    "action": "reload_screens",
+                    "instance": "twebcast",
+                    "options": {},
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/3": {
+          "type": "button",
+          "style": {
+            "text": "Reload\nParticipants",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 13178647
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0052",
+                    "action": "reload_participants",
+                    "instance": "twebcast",
+                    "options": {},
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/1": {
+          "type": "button",
+          "style": {
+            "text": "Refresh\nEvent",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 13178647
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0053",
+                    "action": "refresh_event_data",
+                    "instance": "twebcast",
+                    "options": {},
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/2": {
+          "type": "button",
+          "style": {
+            "text": "E-Meeting\nStart",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 13178647
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0054",
+                    "action": "emeeting_set",
+                    "instance": "twebcast",
+                    "options": {
+                      "mode": "on"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/3": {
+          "type": "button",
+          "style": {
+            "text": "E-Meeting\nStop",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 13178647
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0055",
+                    "action": "emeeting_set",
+                    "instance": "twebcast",
+                    "options": {
+                      "mode": "off"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "name": "Actions & Toggles",
+      "gridSize": {
+        "minRow": 0,
+        "maxRow": 2,
+        "minColumn": 0,
+        "maxColumn": 4
+      },
+      "controls": {
+        "0/0": {
+          "type": "pageup"
+        },
+        "1/0": {
+          "type": "button",
+          "style": {
+            "text": "Home",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2236962
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0056",
+                    "action": "set_page",
+                    "instance": "internal",
+                    "options": {
+                      "controller_from_variable": false,
+                      "controller": "self",
+                      "controller_variable": "self",
+                      "page_from_variable": false,
+                      "page": 1,
+                      "page_variable": "1"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/0": {
+          "type": "pagedown"
+        },
+        "0/1": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:action_1_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10656969
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0058",
+              "type": "event_action_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 1
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0057",
+                    "action": "event_action_trigger_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 1
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/1": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:toggle_1_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10656969
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0060",
+              "type": "event_toggle_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 1
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0061",
+              "type": "event_toggle_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 1
+              },
+              "style": {
+                "bgcolor": 1804861,
+                "color": 16777215
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0059",
+                    "action": "event_toggle_set_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 1,
+                      "mode": "toggle"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/2": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:action_2_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10656969
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0063",
+              "type": "event_action_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 2
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0062",
+                    "action": "event_action_trigger_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 2
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/2": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:toggle_2_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10656969
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0065",
+              "type": "event_toggle_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 2
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0066",
+              "type": "event_toggle_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 2
+              },
+              "style": {
+                "bgcolor": 1804861,
+                "color": 16777215
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0064",
+                    "action": "event_toggle_set_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 2,
+                      "mode": "toggle"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/3": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:action_3_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10656969
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0068",
+              "type": "event_action_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 3
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0067",
+                    "action": "event_action_trigger_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 3
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/3": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:toggle_3_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10656969
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0070",
+              "type": "event_toggle_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 3
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0071",
+              "type": "event_toggle_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 3
+              },
+              "style": {
+                "bgcolor": 1804861,
+                "color": 16777215
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0069",
+                    "action": "event_toggle_set_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 3,
+                      "mode": "toggle"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/4": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:action_4_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10656969
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0073",
+              "type": "event_action_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 4
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0072",
+                    "action": "event_action_trigger_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 4
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/4": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:toggle_4_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10656969
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0075",
+              "type": "event_toggle_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 4
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0076",
+              "type": "event_toggle_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 4
+              },
+              "style": {
+                "bgcolor": 1804861,
+                "color": 16777215
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0074",
+                    "action": "event_toggle_set_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 4,
+                      "mode": "toggle"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "name": "Screen Position",
+      "gridSize": {
+        "minRow": 0,
+        "maxRow": 2,
+        "minColumn": 0,
+        "maxColumn": 4
+      },
+      "controls": {
+        "0/0": {
+          "type": "pageup"
+        },
+        "1/0": {
+          "type": "button",
+          "style": {
+            "text": "Home",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2236962
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0077",
+                    "action": "set_page",
+                    "instance": "internal",
+                    "options": {
+                      "controller_from_variable": false,
+                      "controller": "self",
+                      "controller_variable": "self",
+                      "page_from_variable": false,
+                      "page": 1,
+                      "page_variable": "1"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/0": {
+          "type": "pagedown"
+        },
+        "0/1": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_1_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0079",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 1
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0080",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 1
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0078",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 1
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/2": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_2_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0082",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 2
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0083",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 2
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0081",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 2
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/3": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_3_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0085",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 3
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0086",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 3
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0084",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 3
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/4": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_4_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0088",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 4
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0089",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 4
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0087",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 4
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/1": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_5_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0091",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 5
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0092",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 5
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0090",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 5
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/2": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_6_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0094",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 6
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0095",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 6
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0093",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 6
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/3": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_7_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0097",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 7
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0098",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 7
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0096",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 7
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/4": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_8_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0100",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 8
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0101",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 8
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0099",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 8
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/1": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_9_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0103",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 9
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0104",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 9
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0102",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 9
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/2": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_10_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0106",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 10
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0107",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 10
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0105",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 10
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/3": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_11_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0109",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 11
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0110",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 11
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0108",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 11
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/4": {
+          "type": "button",
+          "style": {
+            "text": "$(twebcast:screen_slot_12_name)",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [
+            {
+              "id": "sm-fb-0112",
+              "type": "main_screen_slot_index_exists",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 12
+              },
+              "style": {
+                "bgcolor": 1315860,
+                "color": 4473924
+              },
+              "isInverted": true
+            },
+            {
+              "id": "sm-fb-0113",
+              "type": "main_screen_slot_index_active",
+              "instance_id": "twebcast",
+              "options": {
+                "index": 12
+              },
+              "style": {
+                "bgcolor": 10868979,
+                "color": 0
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0111",
+                    "action": "main_screen_goto_slot_index",
+                    "instance": "twebcast",
+                    "options": {
+                      "index": 12
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "6": {
+      "name": "Screen Controls",
+      "gridSize": {
+        "minRow": 0,
+        "maxRow": 2,
+        "minColumn": 0,
+        "maxColumn": 4
+      },
+      "controls": {
+        "0/0": {
+          "type": "pageup"
+        },
+        "1/0": {
+          "type": "button",
+          "style": {
+            "text": "Home",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2236962
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0114",
+                    "action": "set_page",
+                    "instance": "internal",
+                    "options": {
+                      "controller_from_variable": false,
+                      "controller": "self",
+                      "controller_variable": "self",
+                      "page_from_variable": false,
+                      "page": 1,
+                      "page_variable": "1"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "2/0": {
+          "type": "pagedown"
+        },
+        "0/1": {
+          "type": "button",
+          "style": {
+            "text": "↑",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0115",
+                    "action": "main_screen_move_vertical",
+                    "instance": "twebcast",
+                    "options": {
+                      "direction": "up"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/2": {
+          "type": "button",
+          "style": {
+            "text": "↓",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0116",
+                    "action": "main_screen_move_vertical",
+                    "instance": "twebcast",
+                    "options": {
+                      "direction": "down"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/3": {
+          "type": "button",
+          "style": {
+            "text": "PLAY /\nPAUSE",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0117",
+                    "action": "main_screen_play_toggle",
+                    "instance": "twebcast",
+                    "options": {},
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "0/4": {
+          "type": "button",
+          "style": {
+            "text": "SCREEN\nMODE",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0118",
+                    "action": "main_screen_attach_toggle",
+                    "instance": "twebcast",
+                    "options": {},
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/1": {
+          "type": "button",
+          "style": {
+            "text": "< PREV",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0119",
+                    "action": "main_screen_step",
+                    "instance": "twebcast",
+                    "options": {
+                      "direction": "previous"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        },
+        "1/2": {
+          "type": "button",
+          "style": {
+            "text": "NEXT >",
+            "size": "14",
+            "png64": null,
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 10868979
+          },
+          "options": {
+            "relativeDelay": false,
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "sm-act-0120",
+                    "action": "main_screen_step",
+                    "instance": "twebcast",
+                    "options": {
+                      "direction": "next"
+                    },
+                    "delay": 0
+                  }
+                ],
+                "up": []
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

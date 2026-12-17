@@ -1,6 +1,31 @@
 import { combineRgb } from '@companion-module/base'
-import { ACTION_BUTTONS, TOGGLE_BUTTONS } from './constants.js'
-import { isActionConfigured, isToggleOn, isTrackOnSlot, pickMainParticipantTrack, trackChoices } from './state.js'
+import { ACTION_BUTTONS, INDEX_OPTION_MAX, INDEX_OPTION_MIN, TOGGLE_BUTTONS } from './constants.js'
+import {
+	getIndexedActionId,
+	getIndexedToggleKey,
+	getMainParticipantTrack,
+	getMainScreenTrack,
+	getSlotAtIndex,
+	isActionConfigured,
+	isSlotIndexActive,
+	isToggleOn,
+	isTrackOnSlot,
+	pickMainParticipantTrack,
+	trackChoices,
+} from './state.js'
+
+function indexOption(label) {
+	return {
+		id: 'index',
+		type: 'number',
+		label,
+		default: 1,
+		min: INDEX_OPTION_MIN,
+		max: INDEX_OPTION_MAX,
+		step: 1,
+		clampValues: true,
+	}
+}
 
 export function UpdateFeedbacks(self) {
 	const choices = trackChoices(self.state.tracks, { emptyLabel: 'Waiting for tracks…' })
@@ -103,6 +128,79 @@ export function UpdateFeedbacks(self) {
 			},
 			options: [],
 			callback: () => self.state.lastResult === 'failed',
+		},
+		main_participant_slot_index_active: {
+			name: 'Main participant slot #N is active',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(238, 165, 201),
+				color: combineRgb(0, 0, 0),
+			},
+			options: [indexOption('Slot index (1-based)')],
+			callback: (feedback) => isSlotIndexActive(getMainParticipantTrack(self.state), feedback.options.index),
+		},
+		main_participant_slot_index_exists: {
+			name: 'Main participant slot #N exists',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(20, 20, 20),
+				color: combineRgb(68, 68, 68),
+			},
+			options: [indexOption('Slot index (1-based)')],
+			callback: (feedback) => !!getSlotAtIndex(getMainParticipantTrack(self.state), feedback.options.index),
+		},
+		main_screen_slot_index_active: {
+			name: 'Main screen slot #N is active',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(165, 216, 243),
+				color: combineRgb(0, 0, 0),
+			},
+			options: [indexOption('Slot index (1-based)')],
+			callback: (feedback) => isSlotIndexActive(getMainScreenTrack(self.state), feedback.options.index),
+		},
+		main_screen_slot_index_exists: {
+			name: 'Main screen slot #N exists',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(20, 20, 20),
+				color: combineRgb(68, 68, 68),
+			},
+			options: [indexOption('Slot index (1-based)')],
+			callback: (feedback) => !!getSlotAtIndex(getMainScreenTrack(self.state), feedback.options.index),
+		},
+		event_action_index_exists: {
+			name: 'Event action #N exists',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(162, 156, 201),
+				color: combineRgb(0, 0, 0),
+			},
+			options: [indexOption('Action index (1-based)')],
+			callback: (feedback) => !!getIndexedActionId(self.state, feedback.options.index),
+		},
+		event_toggle_index_exists: {
+			name: 'Event toggle #N exists',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(162, 156, 201),
+				color: combineRgb(0, 0, 0),
+			},
+			options: [indexOption('Toggle index (1-based)')],
+			callback: (feedback) => !!getIndexedToggleKey(self.state, feedback.options.index),
+		},
+		event_toggle_index_active: {
+			name: 'Event toggle #N is on',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(27, 138, 61),
+				color: combineRgb(255, 255, 255),
+			},
+			options: [indexOption('Toggle index (1-based)')],
+			callback: (feedback) => {
+				const key = getIndexedToggleKey(self.state, feedback.options.index)
+				return !!(key && self.state.eventToggle?.[key])
+			},
 		},
 	})
 }

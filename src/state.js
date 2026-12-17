@@ -1,4 +1,4 @@
-import { ACTION_BUTTONS, TOGGLE_BUTTONS } from './constants.js'
+import { ACTION_BUTTONS, INDEX_OPTION_MAX, TOGGLE_BUTTONS } from './constants.js'
 import { coerceSlotName } from './utils.js'
 
 export function createInitialState() {
@@ -6,14 +6,11 @@ export function createInitialState() {
 		tracks: [],
 		mainTrackId: null,
 		eventAction: [],
-		eventToggle: {
-			toggle1: false,
-			toggle2: false,
-			toggle3: false,
-		},
+		eventToggle: {},
 		emeetingRunning: false,
 		lastResult: '',
 		connection: 'disconnected',
+		eventId: '',
 	}
 }
 
@@ -53,6 +50,84 @@ export function pickMainParticipantTrack(tracks) {
 		list[0] ||
 		null
 	)
+}
+
+/**
+ * Main participant track for indexed templates: participant+isMain, then first participant, else null.
+ * Does not fall back to a screen track.
+ */
+export function getMainParticipantTrack(state) {
+	const list = Array.isArray(state?.tracks) ? state.tracks : []
+	return (
+		list.find((track) => track.type === 'participant' && track.isMain) ||
+		list.find((track) => track.type === 'participant') ||
+		null
+	)
+}
+
+/**
+ * Main screen track for indexed templates: screen+isMain, then first screen, else null.
+ */
+export function getMainScreenTrack(state) {
+	const list = Array.isArray(state?.tracks) ? state.tracks : []
+	return (
+		list.find((track) => track.type === 'screen' && track.isMain) ||
+		list.find((track) => track.type === 'screen') ||
+		null
+	)
+}
+
+export function parseIndex(value, max = INDEX_OPTION_MAX) {
+	const numeric = Number(value)
+	if (!Number.isInteger(numeric) || numeric < 1 || numeric > max) return null
+	return numeric
+}
+
+/** 1-based slot lookup on a track. */
+export function getSlotAtIndex(track, index) {
+	const parsed = parseIndex(index)
+	if (!track || !parsed) return null
+	return Array.isArray(track.slots) ? track.slots[parsed - 1] || null : null
+}
+
+export function isSlotIndexActive(track, index) {
+	const slot = getSlotAtIndex(track, index)
+	if (!slot || track?.slot == null) return false
+	return String(track.slot) === String(slot.id) || String(track.slot) === String(index)
+}
+
+export function actionKey(index) {
+	return `action${index}`
+}
+
+export function toggleKey(index) {
+	return `toggle${index}`
+}
+
+export function getIndexedActionId(state, index) {
+	const parsed = parseIndex(index, INDEX_OPTION_MAX)
+	if (!parsed) return null
+	const exact = actionKey(parsed)
+	if ((state.eventAction || []).includes(exact)) return exact
+	return null
+}
+
+export function getIndexedToggleKey(state, index) {
+	const parsed = parseIndex(index, INDEX_OPTION_MAX)
+	if (!parsed) return null
+	const key = toggleKey(parsed)
+	if (state.eventToggle && Object.prototype.hasOwnProperty.call(state.eventToggle, key)) return key
+	return null
+}
+
+export function formatActionName(id) {
+	const match = /^action(\d+)$/i.exec(String(id || ''))
+	return match ? `Action ${match[1]}` : String(id || '')
+}
+
+export function formatToggleName(id) {
+	const match = /^toggle(\d+)$/i.exec(String(id || ''))
+	return match ? `Toggle ${match[1]}` : String(id || '')
 }
 
 export function findTrack(tracks, trackId) {
@@ -100,10 +175,10 @@ export function applyTrackPoll(state, payload) {
 
 export function applyActionPoll(state, payload) {
 	const eventAction = Array.isArray(payload?.eventAction) ? payload.eventAction.map(String) : []
-	const eventToggle = { ...state.eventToggle }
-	for (const button of TOGGLE_BUTTONS) {
-		const key = `toggle${button}`
-		eventToggle[key] = !!payload?.eventToggle?.[key]
+	const eventToggle = {}
+	const rawToggles = payload?.eventToggle && typeof payload.eventToggle === 'object' ? payload.eventToggle : {}
+	for (const [key, value] of Object.entries(rawToggles)) {
+		eventToggle[key] = !!value
 	}
 	return {
 		...state,
