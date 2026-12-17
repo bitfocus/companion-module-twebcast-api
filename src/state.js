@@ -1,4 +1,4 @@
-import { ACTION_BUTTONS, INDEX_OPTION_MAX, TOGGLE_BUTTONS } from './constants.js'
+import { ACTION_BUTTONS, BUILTIN_EVENT_BUTTON_COUNT, INDEX_OPTION_MAX, TOGGLE_BUTTONS } from './constants.js'
 import { coerceSlotName } from './utils.js'
 
 export function createInitialState() {
@@ -11,6 +11,8 @@ export function createInitialState() {
 		lastResult: '',
 		connection: 'disconnected',
 		eventId: '',
+		screenAttached: {},
+		actionOkFlash: {},
 	}
 }
 
@@ -104,11 +106,16 @@ export function toggleKey(index) {
 	return `toggle${index}`
 }
 
+export function isBuiltinEventIndex(index) {
+	const parsed = parseIndex(index, INDEX_OPTION_MAX)
+	return parsed != null && parsed <= BUILTIN_EVENT_BUTTON_COUNT
+}
+
 export function getIndexedActionId(state, index) {
 	const parsed = parseIndex(index, INDEX_OPTION_MAX)
 	if (!parsed) return null
 	const exact = actionKey(parsed)
-	if ((state.eventAction || []).includes(exact)) return exact
+	if (isBuiltinEventIndex(parsed) || (state.eventAction || []).includes(exact)) return exact
 	return null
 }
 
@@ -116,6 +123,7 @@ export function getIndexedToggleKey(state, index) {
 	const parsed = parseIndex(index, INDEX_OPTION_MAX)
 	if (!parsed) return null
 	const key = toggleKey(parsed)
+	if (isBuiltinEventIndex(parsed)) return key
 	if (state.eventToggle && Object.prototype.hasOwnProperty.call(state.eventToggle, key)) return key
 	return null
 }
@@ -188,24 +196,18 @@ export function applyActionPoll(state, payload) {
 	}
 }
 
-export function applyCommandResult(state, payload) {
+export function applyCommandResult(state, payload, targetTrackId) {
 	let next = { ...state, lastResult: payload && payload.success === false ? 'failed' : 'ok' }
 
-	if (payload?.slot != null && state.mainTrackId) {
+	if (payload?.slot != null && targetTrackId) {
 		next = {
 			...next,
-			tracks: state.tracks.map((track) => (track.id === state.mainTrackId ? { ...track, slot: payload.slot } : track)),
+			tracks: state.tracks.map((track) => (track.id === targetTrackId ? { ...track, slot: payload.slot } : track)),
 		}
 	}
 
 	if (payload?.eventToggle) {
-		next = {
-			...next,
-			eventToggle: {
-				...next.eventToggle,
-				...Object.fromEntries(Object.entries(payload.eventToggle).map(([key, value]) => [key, !!value])),
-			},
-		}
+		next = mergeEventToggles(next, payload.eventToggle)
 	}
 
 	if (payload?.emeeting && typeof payload.emeeting.running === 'boolean') {
@@ -213,6 +215,62 @@ export function applyCommandResult(state, payload) {
 	}
 
 	return next
+}
+
+export function applyScreenAttached(state, trackId, attached) {
+	if (!trackId) return state
+	return {
+		...state,
+		screenAttached: {
+			...(state.screenAttached || {}),
+			[trackId]: attached === true,
+		},
+	}
+}
+
+export function mergeEventToggles(state, extra) {
+	if (!extra || typeof extra !== 'object') return state
+	const entries = Object.entries(extra)
+	if (entries.length === 0) return state
+	return {
+		...state,
+		eventToggle: {
+			...(state.eventToggle || {}),
+			...Object.fromEntries(entries.map(([key, value]) => [key, !!value])),
+		},
+	}
+}
+
+export function isScreenAttached(state, trackId) {
+	return !!(trackId && state.screenAttached?.[trackId] === true)
+}
+
+export function isMainScreenAttached(state) {
+	const screen = getMainScreenTrack(state)
+	return !!(screen && isScreenAttached(state, screen.id))
+}
+
+export function mainScreenAttachedLabel(state) {
+	const screen = getMainScreenTrack(state)
+	if (!screen) return ''
+	const value = state.screenAttached?.[screen.id]
+	if (value === true) return 'attached'
+	if (value === false) return 'detached'
+	return ''
+}
+
+export function setActionOkFlash(state, index, on) {
+	const parsed = parseIndex(index)
+	if (!parsed) return state
+	const actionOkFlash = { ...(state.actionOkFlash || {}) }
+	if (on) actionOkFlash[parsed] = true
+	else delete actionOkFlash[parsed]
+	return { ...state, actionOkFlash }
+}
+
+export function isActionOkFlashing(state, index) {
+	const parsed = parseIndex(index)
+	return !!(parsed && state.actionOkFlash?.[parsed])
 }
 
 export function isActionConfigured(state, button) {

@@ -134,37 +134,53 @@ function slotButton(idFn, { kind, index, gotoAction, existsFeedback, activeFeedb
 		actions: [twAction(idFn, gotoAction, { index })],
 		feedbacks: [
 			dimIfMissing(idFn, existsFeedback, index),
-			twFeedback(idFn, activeFeedback, { index }, { bgcolor: clusterColor, color: COLORS.black }, false),
+			twFeedback(idFn, activeFeedback, { index }, { bgcolor: COLORS.toggleOnBg, color: COLORS.white }, false),
 		],
 	})
 }
 
 function actionButton(idFn, index) {
+	const feedbacks = [
+		twFeedback(idFn, 'event_action_index_ok', { index }, { bgcolor: COLORS.toggleOnBg, color: COLORS.white }, false),
+	]
+	if (index > 3) feedbacks.unshift(dimIfMissing(idFn, 'event_action_index_exists', index))
 	return button({
 		text: `$(twebcast:action_${index}_name)`,
 		bgcolor: COLORS.event,
 		color: COLORS.black,
 		actions: [twAction(idFn, 'event_action_trigger_index', { index })],
-		feedbacks: [dimIfMissing(idFn, 'event_action_index_exists', index)],
+		feedbacks,
 	})
 }
 
 function toggleButton(idFn, index) {
+	const feedbacks = []
+	if (index > 3) feedbacks.push(dimIfMissing(idFn, 'event_toggle_index_exists', index))
+	feedbacks.push(
+		twFeedback(
+			idFn,
+			'event_toggle_index_active',
+			{ index },
+			{ bgcolor: COLORS.toggleOnBg, color: COLORS.white },
+			false,
+		),
+	)
 	return button({
 		text: `$(twebcast:toggle_${index}_name)`,
 		bgcolor: COLORS.event,
 		color: COLORS.black,
 		actions: [twAction(idFn, 'event_toggle_set_index', { index, mode: 'toggle' })],
-		feedbacks: [
-			dimIfMissing(idFn, 'event_toggle_index_exists', index),
-			twFeedback(
-				idFn,
-				'event_toggle_index_active',
-				{ index },
-				{ bgcolor: COLORS.toggleOnBg, color: COLORS.white },
-				false,
-			),
-		],
+		feedbacks,
+	})
+}
+
+function screenModeButton(idFn) {
+	return button({
+		text: 'SCREEN\nMODE',
+		bgcolor: COLORS.black,
+		color: COLORS.screen,
+		actions: [twAction(idFn, 'main_screen_attach_toggle')],
+		feedbacks: [twFeedback(idFn, 'main_screen_attached', {}, { bgcolor: COLORS.screen, color: COLORS.black }, false)],
 	})
 }
 
@@ -293,17 +309,7 @@ export function generateXlConfig() {
 			actions: [setPage(idFn, 5)],
 		}),
 	)
-	place(
-		p1,
-		1,
-		3,
-		button({
-			text: 'SCREEN\nMODE',
-			bgcolor: COLORS.screen,
-			color: COLORS.black,
-			actions: [twAction(idFn, 'main_screen_attach_toggle')],
-		}),
-	)
+	place(p1, 1, 3, screenModeButton(idFn))
 	place(
 		p1,
 		1,
@@ -659,17 +665,7 @@ export function generateSmallConfig() {
 			actions: [twAction(idFn, 'main_screen_step', { direction: 'next' })],
 		}),
 	)
-	place(
-		p1,
-		2,
-		1,
-		button({
-			text: 'SCREEN\nMODE',
-			bgcolor: COLORS.screen,
-			color: COLORS.black,
-			actions: [twAction(idFn, 'main_screen_attach_toggle')],
-		}),
-	)
+	place(p1, 2, 1, screenModeButton(idFn))
 	place(
 		p1,
 		2,
@@ -794,17 +790,7 @@ export function generateSmallConfig() {
 			actions: [twAction(idFn, 'main_screen_play_toggle')],
 		}),
 	)
-	place(
-		p6,
-		0,
-		4,
-		button({
-			text: 'SCREEN\nMODE',
-			bgcolor: COLORS.screen,
-			color: COLORS.black,
-			actions: [twAction(idFn, 'main_screen_attach_toggle')],
-		}),
-	)
+	place(p6, 0, 4, screenModeButton(idFn))
 	place(
 		p6,
 		1,

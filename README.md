@@ -44,6 +44,8 @@ The module ships with two Companion 5.1 import files that use **position-indexed
 
 In Companion: **Import / Export → Import**, choose the `.companionconfig` file, import the **Twebcast** connection plus pages, then paste your Event ID and API key.
 
+After import, unused slots dim, the current slot highlights **green**, SCREEN MODE flips black/blue with attach state, Toggle 1–3 show green when ON, and Action 1–3 flash green for 1.5s after a successful trigger.
+
 Regenerate the files after layout changes with `yarn generate:templates`.
 
 ## Scripts
@@ -71,9 +73,9 @@ yarn format               # prettier
 
 ## v1 scope
 
-Included: next/previous/goto slot, action 1–3, toggle 1–3, e-meeting, screen play/pause, attach, move up, and move down, reloads, refresh now, boolean feedbacks, variables, sectioned presets, **dynamic position-indexed main-track controls**, and ready-to-import XL/Small Stream Deck templates.
+Included: next/previous/goto slot, action 1–3, toggle 1–3, e-meeting, screen play/pause, attach (with live attached/detached feedback), move up, and move down, reloads, refresh now, boolean feedbacks, variables, sectioned presets, **dynamic position-indexed main-track controls**, and ready-to-import XL/Small Stream Deck templates.
 
-Not included: `reset-event` (destructive), screen playing/attached/connected feedbacks, Bitfocus module store publishing.
+Not included: `reset-event` (destructive), screen playing/connected feedbacks, Bitfocus module store publishing.
 
 ## License
 

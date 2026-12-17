@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
 	applyActionPoll,
+	applyCommandResult,
 	applyTrackPoll,
 	createInitialState,
 	currentSlotName,
@@ -93,6 +94,15 @@ describe('applyTrackPoll', () => {
 		assert.equal(nextSlotName(state.tracks[1]), 'Q&A')
 		assert.equal(isTrackOnSlot(state, state.mainTrackId, 2), true)
 		assert.equal(isTrackOnSlot(state, state.mainTrackId, 1), false)
+	})
+})
+
+describe('applyCommandResult', () => {
+	it('writes payload.slot onto the targeted track only', () => {
+		const state = applyTrackPoll(createInitialState(), liveTracks)
+		const next = applyCommandResult(state, { success: true, slot: 2 }, 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa')
+		assert.equal(next.tracks[0].slot, 2)
+		assert.equal(next.tracks[1].slot, 2)
 	})
 })
 

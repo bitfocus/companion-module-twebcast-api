@@ -30,7 +30,12 @@ Use these when you want every button on the deck to follow whatever event is con
 3. Import the **twebcast** connection and the pages.
 4. Open the connection and set **Event ID** and **API key** only.
 
-Slot names, the current-slot highlight, unused/dimmed buttons, and action/toggle labels all update from `get-tracks` and `action/get-all`.
+After the first poll:
+
+- Unused slots dim; the **current** participant/screen slot highlights **green**.
+- **SCREEN MODE** is black with light-blue text when detached, and light-blue with black text when attached (`GET .../attached`, updated instantly from `attach-toggle`).
+- Toggle 1–3 always exist (polled via `GET /action/toggle1..3` if `get-all` omitted them) and turn **green** when ON.
+- Action 1–3 always exist and flash **green** for 1.5 seconds after HTTP 200 `{ success: true }`.
 
 ## API key
 
@@ -60,12 +65,12 @@ Track dropdowns are filled from `GET /navigation/get-tracks`. The default track 
 - Toggle button 1–3
 - Toggle e-meeting
 
-Configured actions/toggles come from `GET /action/get-all`.
+Configured extra actions/toggles (4+) come from `GET /action/get-all`. Action 1–3 and Toggle 1–3 are built into the Twebcast API and are always available, even when `get-all` returns empty lists. Toggles 1–3 are also polled individually (`GET /action/toggle1..3`) so ON/OFF is accurate.
 
 ### Screen controls (screen tracks only)
 
 - Play/pause toggle
-- Attach toggle
+- Attach toggle (live attached/detached from `GET /navigation/track/:trackId/attached`; a missing screen client does not fail the poll)
 - Move up (`PUT /navigation/track/:trackId/move-up`)
 - Move down (`PUT /navigation/track/:trackId/move-down`)
 
@@ -99,10 +104,13 @@ If the track or index does not exist, the action logs a warning and does nothing
 - E-meeting is running
 - Last command succeeded
 - Last command failed
-- Main participant / screen slot #N is active
+- Main participant / screen slot #N is active (green)
 - Main participant / screen slot #N exists
 - Event action #N exists
-- Event toggle #N exists / is on
+- Event action #N succeeded (1.5s green flash)
+- Event toggle #N exists / is on (green when ON)
+- Main screen is attached (light-blue / black)
+- Screen is attached (per screen-track dropdown)
 
 ## Variables
 
@@ -123,10 +131,11 @@ Use the connection shortname `twebcast`, for example `$(twebcast:main_slot)`.
 | `main_participant_current_slot` / `_slot_count` | Current slot and count                                             |
 | `main_screen_track_name`                        | Main screen track name                                             |
 | `main_screen_current_slot` / `_slot_count`      | Current slot and count                                             |
+| `main_screen_attached`                          | `attached` / `detached` / `""`                                     |
 | `participant_slot_1_name` … `_26_name`          | Slot names on the main participant track (empty if unused)         |
 | `screen_slot_1_name` … `_26_name`               | Slot names on the main screen track (empty if unused)              |
-| `action_1_name` … `action_7_name`               | Event action labels (empty if unused)                              |
-| `toggle_1_name` / `toggle_1_state` … `_7_`      | `Toggle N` and `ON`/`OFF`/`""`                                     |
+| `action_1_name` … `action_7_name`               | Event action labels (`Action 1`–`3` always; 4+ empty if unused)    |
+| `toggle_1_name` / `toggle_1_state` … `_7_`      | `Toggle N` and `ON`/`OFF` (1–3 always; 4+ empty if unused)         |
 | `emeeting_running`                              | `true` / `false`                                                   |
 | `last_result`                                   | `ok` or `failed`                                                   |
 | `connection`                                    | Companion connection status                                        |
@@ -147,6 +156,6 @@ Known server-side issue: events with fewer than 2 tracks can make `get-tracks` f
 
 - **Show control:** Previous, Next, and a current-slot display (`$(twebcast:main_slot)/$(twebcast:main_slot_count)` plus the slot name).
 - **Event buttons:** Action 1–3, Toggle 1–3 (with on/off feedback), E-meeting.
-- **Screen controls:** Play/pause, attach, move up, and move down (default screen track).
-- **Dynamic templates:** Main-track next/prev, screen play/attach/move, indexed slot 1, action 1, toggle 1, refresh.
+- **Screen controls:** Play/pause, attach (black/blue live feedback), move up, and move down (default screen track).
+- **Dynamic templates:** Main-track next/prev, screen play/attach/move, indexed slot 1 (green when active), action 1 (green flash), toggle 1 (green when ON), refresh.
 - **Maintenance:** Reload participants / screens / all.

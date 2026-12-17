@@ -7,10 +7,12 @@ const INFO_BG = combineRgb(45, 45, 45)
 const ACTION_BG = combineRgb(20, 90, 55)
 const TOGGLE_BG = combineRgb(70, 50, 20)
 const TOGGLE_ON_BG = combineRgb(0, 150, 70)
+const ACTIVE_GREEN = combineRgb(27, 138, 61)
 const MEET_BG = combineRgb(20, 80, 120)
 const MEET_ON_BG = combineRgb(0, 120, 180)
 const MAINT_BG = combineRgb(110, 50, 20)
 const SCREEN_BG = combineRgb(55, 35, 95)
+const SCREEN_TEXT = combineRgb(165, 216, 243)
 
 function buttonPreset({ name, text, bgcolor, color, actionId, options = {}, feedbacks = [] }) {
 	return {
@@ -150,9 +152,17 @@ export function UpdatePresets(self) {
 		screen_attach_toggle: buttonPreset({
 			name: 'Screen attach',
 			text: 'Screen\nattach',
-			bgcolor: SCREEN_BG,
+			bgcolor: BLACK,
+			color: SCREEN_TEXT,
 			actionId: 'screen_attach_toggle',
 			options: { trackId: defaultScreenTrackId },
+			feedbacks: [
+				{
+					feedbackId: 'screen_attached',
+					options: { trackId: defaultScreenTrackId },
+					style: { bgcolor: SCREEN_TEXT, color: BLACK },
+				},
+			],
 		}),
 		screen_move_up: buttonPreset({
 			name: 'Screen: Move up',
@@ -228,8 +238,16 @@ export function UpdatePresets(self) {
 		dyn_screen_attach: buttonPreset({
 			name: 'Main screen attach',
 			text: 'Screen\nmode',
-			bgcolor: SCREEN_BG,
+			bgcolor: BLACK,
+			color: SCREEN_TEXT,
 			actionId: 'main_screen_attach_toggle',
+			feedbacks: [
+				{
+					feedbackId: 'main_screen_attached',
+					options: {},
+					style: { bgcolor: SCREEN_TEXT, color: BLACK },
+				},
+			],
 		}),
 		dyn_screen_up: buttonPreset({
 			name: 'Main screen move up',
@@ -262,7 +280,7 @@ export function UpdatePresets(self) {
 				{
 					feedbackId: 'main_participant_slot_index_active',
 					options: { index: 1 },
-					style: { bgcolor: combineRgb(238, 165, 201), color: BLACK },
+					style: { bgcolor: ACTIVE_GREEN, color: WHITE },
 				},
 			],
 		}),
@@ -283,7 +301,7 @@ export function UpdatePresets(self) {
 				{
 					feedbackId: 'main_screen_slot_index_active',
 					options: { index: 1 },
-					style: { bgcolor: combineRgb(165, 216, 243), color: BLACK },
+					style: { bgcolor: ACTIVE_GREEN, color: WHITE },
 				},
 			],
 		}),
@@ -295,10 +313,9 @@ export function UpdatePresets(self) {
 			options: { index: 1 },
 			feedbacks: [
 				{
-					feedbackId: 'event_action_index_exists',
+					feedbackId: 'event_action_index_ok',
 					options: { index: 1 },
-					isInverted: true,
-					style: { bgcolor: combineRgb(20, 20, 20), color: combineRgb(68, 68, 68) },
+					style: { bgcolor: ACTIVE_GREEN, color: WHITE },
 				},
 			],
 		}),
@@ -310,15 +327,9 @@ export function UpdatePresets(self) {
 			options: { index: 1, mode: 'toggle' },
 			feedbacks: [
 				{
-					feedbackId: 'event_toggle_index_exists',
-					options: { index: 1 },
-					isInverted: true,
-					style: { bgcolor: combineRgb(20, 20, 20), color: combineRgb(68, 68, 68) },
-				},
-				{
 					feedbackId: 'event_toggle_index_active',
 					options: { index: 1 },
-					style: { bgcolor: TOGGLE_ON_BG, color: WHITE },
+					style: { bgcolor: ACTIVE_GREEN, color: WHITE },
 				},
 			],
 		}),

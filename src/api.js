@@ -1,4 +1,4 @@
-import { REQUEST_TIMEOUT_MS } from './constants.js'
+import { REQUEST_TIMEOUT_MS, TOGGLE_BUTTONS } from './constants.js'
 import { isEmptyObject } from './utils.js'
 
 export class HttpError extends Error {
@@ -89,6 +89,14 @@ export class ApiClient {
 		return this.send({ method: 'PUT', path: this.eventPath(`/navigation/track/${trackId}/attach-toggle`) })
 	}
 
+	getAttached(trackId) {
+		return this.send({ method: 'GET', path: this.eventPath(`/navigation/track/${trackId}/attached`) })
+	}
+
+	getToggle(button) {
+		return this.send({ method: 'GET', path: this.eventPath(`/action/toggle${button}`) })
+	}
+
 	moveUp(trackId) {
 		return this.send({ method: 'PUT', path: this.eventPath(`/navigation/track/${trackId}/move-up`) })
 	}
@@ -170,4 +178,43 @@ export class ApiClient {
 			throw new NetworkError(error?.message || 'Network error')
 		}
 	}
+}
+
+/** Non-fatal attach read: `{ success: false }` / missing screen → detached, never throws. */
+export async function readAttachedOrDetached(api, trackId) {
+	if (!api || !trackId) return false
+	try {
+		const payload = await api.getAttached(trackId)
+		return typeof payload?.attached === 'boolean' ? payload.attached : false
+	} catch {
+		return false
+	}
+}
+
+/** GET /action/toggle1..3 for built-in toggles missing from get-all. Failures are skipped. */
+export async function readMissingBuiltinToggleStates(api, eventToggle) {
+	const extra = {}
+	if (!api) return extra
+	const missing = TOGGLE_BUTTONS.filter(
+		(button) => !Object.prototype.hasOwnProperty.call(eventToggle || {}, `toggle${button}`),
+	)
+	if (missing.length === 0) return extra
+
+	const results = await Promise.all(
+		missing.map(async (button) => {
+			try {
+				const payload = await api.getToggle(button)
+				const key = `toggle${button}`
+				const value = payload?.eventToggle?.[key]
+				return [key, typeof value === 'boolean' ? value : !!value]
+			} catch {
+				return null
+			}
+		}),
+	)
+
+	for (const item of results) {
+		if (item) extra[item[0]] = item[1]
+	}
+	return extra
 }

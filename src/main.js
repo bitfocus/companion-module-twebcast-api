@@ -1,13 +1,20 @@
 import { InstanceBase, InstanceStatus } from '@companion-module/base'
 import { UpdateActions } from './actions.js'
-import { ApiClient, FailedPayloadError, mapErrorToStatus } from './api.js'
+import {
+	ApiClient,
+	FailedPayloadError,
+	mapErrorToStatus,
+	readAttachedOrDetached,
+	readMissingBuiltinToggleStates,
+} from './api.js'
 import { getConfigFields, validateConnectionConfig } from './config.js'
-import { CONNECTION, LAST_RESULT } from './constants.js'
+import { ACTION_OK_FLASH_MS, CONNECTION, LAST_RESULT } from './constants.js'
 import { UpdateFeedbacks } from './feedbacks.js'
 import { UpdatePresets } from './presets.js'
 import {
 	applyActionPoll,
 	applyCommandResult,
+	applyScreenAttached,
 	applyTrackPoll,
 	createInitialState,
 	getIndexedActionId,
@@ -15,8 +22,10 @@ import {
 	getMainParticipantTrack,
 	getMainScreenTrack,
 	getSlotAtIndex,
+	mergeEventToggles,
 	parseIndex,
 	pickMainParticipantTrack,
+	setActionOkFlash,
 } from './state.js'
 import { UpgradeScripts } from './upgrades.js'
 import { tracksSignature } from './utils.js'
@@ -35,6 +44,7 @@ export default class TwebcastInstance extends InstanceBase {
 		this.pollInFlight = false
 		this.destroyed = false
 		this.lastTracksSignature = ''
+		this.actionFlashTimers = Object.create(null)
 	}
 
 	async init(config, _isFirstInit, secrets) {
@@ -49,6 +59,7 @@ export default class TwebcastInstance extends InstanceBase {
 	async destroy() {
 		this.destroyed = true
 		this.stopPolling()
+		clearActionFlashTimers(this)
 		this.api = null
 		this.log('debug', 'Twebcast module destroyed')
 	}
@@ -137,8 +148,8 @@ export default class TwebcastInstance extends InstanceBase {
 		if (message) this.log('warn', message)
 	}
 
-	recordCommandSuccess(payload) {
-		this.state = applyCommandResult(this.state, payload || { success: true })
+	recordCommandSuccess(payload, targetTrackId) {
+		this.state = applyCommandResult(this.state, payload || { success: true }, targetTrackId)
 		this.setVariableValues(buildVariableValues(this.state, this.config))
 		this.checkAllFeedbacks()
 	}
@@ -152,6 +163,18 @@ export default class TwebcastInstance extends InstanceBase {
 			if (this.destroyed) return
 
 			this.state = applyActionPoll(applyTrackPoll(this.state, tracksPayload), actionsPayload)
+
+			const mainScreen = getMainScreenTrack(this.state)
+			if (mainScreen?.id) {
+				const attached = await readAttachedOrDetached(this.api, mainScreen.id)
+				if (this.destroyed) return
+				this.state = applyScreenAttached(this.state, mainScreen.id, attached)
+			}
+
+			const extraToggles = await readMissingBuiltinToggleStates(this.api, this.state.eventToggle)
+			if (this.destroyed) return
+			this.state = mergeEventToggles(this.state, extraToggles)
+
 			this.setConnectionStatus(InstanceStatus.Ok)
 			this.publishDefinitions()
 		} catch (error) {
@@ -194,12 +217,9 @@ export default class TwebcastInstance extends InstanceBase {
 
 		try {
 			const payload = extra === undefined ? await this.api[method](resolved) : await this.api[method](resolved, extra)
-			this.recordCommandSuccess(payload)
-			if (payload?.slot != null) {
-				this.state = {
-					...this.state,
-					tracks: this.state.tracks.map((track) => (track.id === resolved ? { ...track, slot: payload.slot } : track)),
-				}
+			this.recordCommandSuccess(payload, resolved)
+			if (method === 'attachToggle' && typeof payload?.attached === 'boolean') {
+				this.state = applyScreenAttached(this.state, resolved, payload.attached)
 				this.setVariableValues(buildVariableValues(this.state, this.config))
 				this.checkAllFeedbacks()
 			}
@@ -218,6 +238,9 @@ export default class TwebcastInstance extends InstanceBase {
 		try {
 			const payload = arg === undefined ? await this.api[method]() : await this.api[method](arg)
 			this.recordCommandSuccess(payload)
+			if (method === 'runAction' && payload?.success === true) {
+				startActionOkFlash(this, arg)
+			}
 			void this.pollNow()
 		} catch (error) {
 			this.handleCommandError(error)
@@ -316,4 +339,26 @@ export default class TwebcastInstance extends InstanceBase {
 		if (mode === 'off' && !running) return
 		await this.runApiCommand('toggleEmeeting')
 	}
+}
+
+export function startActionOkFlash(self, index, timeoutMs = ACTION_OK_FLASH_MS) {
+	const parsed = parseIndex(index)
+	if (!parsed) return
+	if (!self.actionFlashTimers) self.actionFlashTimers = Object.create(null)
+	self.state = setActionOkFlash(self.state, parsed, true)
+	self.checkFeedbacks?.('event_action_index_ok')
+	if (self.actionFlashTimers[parsed]) clearTimeout(self.actionFlashTimers[parsed])
+	self.actionFlashTimers[parsed] = setTimeout(() => {
+		delete self.actionFlashTimers[parsed]
+		if (self.destroyed) return
+		self.state = setActionOkFlash(self.state, parsed, false)
+		self.checkFeedbacks?.('event_action_index_ok')
+	}, timeoutMs)
+}
+
+export function clearActionFlashTimers(self) {
+	for (const timer of Object.values(self.actionFlashTimers || {})) {
+		clearTimeout(timer)
+	}
+	self.actionFlashTimers = Object.create(null)
 }

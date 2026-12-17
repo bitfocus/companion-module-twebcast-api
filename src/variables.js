@@ -1,15 +1,16 @@
 import { INDEXED_ACTION_COUNT, INDEXED_SLOT_COUNT, INDEXED_TOGGLE_COUNT, TOGGLE_BUTTONS } from './constants.js'
 import {
-	actionKey,
 	currentSlotName,
 	formatActionName,
 	formatToggleName,
+	getIndexedActionId,
+	getIndexedToggleKey,
 	getMainParticipantTrack,
 	getMainScreenTrack,
 	getSlotAtIndex,
+	mainScreenAttachedLabel,
 	nextSlotName,
 	pickMainParticipantTrack,
-	toggleKey,
 } from './state.js'
 import { sanitizeVariableId } from './utils.js'
 
@@ -31,6 +32,7 @@ export function buildVariableDefinitions(state) {
 		main_screen_track_name: { name: 'Main screen track name' },
 		main_screen_current_slot: { name: 'Main screen track current slot (1-based)' },
 		main_screen_slot_count: { name: 'Main screen track slot count' },
+		main_screen_attached: { name: 'Main screen attach state (attached/detached)' },
 		toggle1: { name: 'Toggle 1 is on' },
 		toggle2: { name: 'Toggle 2 is on' },
 		toggle3: { name: 'Toggle 3 is on' },
@@ -82,6 +84,7 @@ export function buildVariableValues(state, config = {}) {
 		main_screen_track_name: screen?.name ?? '',
 		main_screen_current_slot: screen?.slot ?? '',
 		main_screen_slot_count: screen?.slots?.length ?? 0,
+		main_screen_attached: mainScreenAttachedLabel(state),
 		emeeting_running: state.emeetingRunning ? 'true' : 'false',
 		last_result: state.lastResult ?? '',
 		connection: state.connection ?? '',
@@ -99,15 +102,14 @@ export function buildVariableValues(state, config = {}) {
 	}
 
 	for (let index = 1; index <= INDEXED_ACTION_COUNT; index++) {
-		const id = actionKey(index)
-		values[`action_${index}_name`] = (state.eventAction || []).includes(id) ? formatActionName(id) : ''
+		const id = getIndexedActionId(state, index)
+		values[`action_${index}_name`] = id ? formatActionName(id) : ''
 	}
 
 	for (let index = 1; index <= INDEXED_TOGGLE_COUNT; index++) {
-		const key = toggleKey(index)
-		const present = !!(state.eventToggle && Object.prototype.hasOwnProperty.call(state.eventToggle, key))
-		values[`toggle_${index}_name`] = present ? formatToggleName(key) : ''
-		values[`toggle_${index}_state`] = present ? (state.eventToggle[key] ? 'ON' : 'OFF') : ''
+		const key = getIndexedToggleKey(state, index)
+		values[`toggle_${index}_name`] = key ? formatToggleName(key) : ''
+		values[`toggle_${index}_state`] = key ? (state.eventToggle?.[key] ? 'ON' : 'OFF') : ''
 	}
 
 	;(state.tracks || []).forEach((track, index) => {

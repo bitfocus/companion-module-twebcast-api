@@ -104,15 +104,16 @@ describe('indexed slot helpers', () => {
 })
 
 describe('indexed action/toggle presence', () => {
-	it('only treats numbered actions/toggles from the poll as existing', () => {
+	it('treats built-in 1–3 as always present; extra indexes only when polled', () => {
 		const state = connectedState()
 		assert.equal(getIndexedActionId(state, 1), 'action1')
-		assert.equal(getIndexedActionId(state, 2), null)
+		assert.equal(getIndexedActionId(state, 2), 'action2')
 		assert.equal(getIndexedActionId(state, 3), 'action3')
 		assert.equal(getIndexedActionId(state, 7), null)
 		assert.equal(getIndexedToggleKey(state, 1), 'toggle1')
 		assert.equal(getIndexedToggleKey(state, 2), 'toggle2')
-		assert.equal(getIndexedToggleKey(state, 3), null)
+		assert.equal(getIndexedToggleKey(state, 3), 'toggle3')
+		assert.equal(getIndexedToggleKey(state, 7), null)
 	})
 })
 
@@ -141,21 +142,23 @@ describe('indexed variables', () => {
 		assert.equal(values.screen_slot_26_name, '')
 
 		assert.equal(values.action_1_name, 'Action 1')
-		assert.equal(values.action_2_name, '')
+		assert.equal(values.action_2_name, 'Action 2')
 		assert.equal(values.action_3_name, 'Action 3')
 		assert.equal(values.action_7_name, '')
 		assert.equal(values.toggle_1_name, 'Toggle 1')
 		assert.equal(values.toggle_1_state, 'ON')
 		assert.equal(values.toggle_2_state, 'OFF')
-		assert.equal(values.toggle_3_name, '')
-		assert.equal(values.toggle_3_state, '')
+		assert.equal(values.toggle_3_name, 'Toggle 3')
+		assert.equal(values.toggle_3_state, 'OFF')
 		assert.equal(values.toggle_7_state, '')
+		assert.equal(values.main_screen_attached, '')
 
 		assert.ok(definitions.participant_slot_26_name)
 		assert.ok(definitions.screen_slot_26_name)
 		assert.ok(definitions.action_7_name)
 		assert.ok(definitions.toggle_7_state)
 		assert.ok(definitions.event_id)
+		assert.ok(definitions.main_screen_attached)
 	})
 })
 
@@ -201,8 +204,11 @@ describe('indexed actions and feedbacks', () => {
 			'main_screen_slot_index_active',
 			'main_screen_slot_index_exists',
 			'event_action_index_exists',
+			'event_action_index_ok',
 			'event_toggle_index_exists',
 			'event_toggle_index_active',
+			'main_screen_attached',
+			'screen_attached',
 			'track_on_slot',
 		]) {
 			assert.ok(captured.feedbacks[id], `missing feedback ${id}`)
@@ -213,9 +219,12 @@ describe('indexed actions and feedbacks', () => {
 		assert.equal(captured.feedbacks.main_participant_slot_index_exists.callback({ options: { index: 4 } }), false)
 		assert.equal(captured.feedbacks.main_screen_slot_index_active.callback({ options: { index: 1 } }), true)
 		assert.equal(captured.feedbacks.event_action_index_exists.callback({ options: { index: 1 } }), true)
-		assert.equal(captured.feedbacks.event_action_index_exists.callback({ options: { index: 2 } }), false)
+		assert.equal(captured.feedbacks.event_action_index_exists.callback({ options: { index: 2 } }), true)
+		assert.equal(captured.feedbacks.event_action_index_exists.callback({ options: { index: 7 } }), false)
 		assert.equal(captured.feedbacks.event_toggle_index_active.callback({ options: { index: 1 } }), true)
-		assert.equal(captured.feedbacks.event_toggle_index_exists.callback({ options: { index: 3 } }), false)
+		assert.equal(captured.feedbacks.event_toggle_index_exists.callback({ options: { index: 3 } }), true)
+		assert.equal(captured.feedbacks.event_toggle_index_active.callback({ options: { index: 3 } }), false)
+		assert.equal(captured.feedbacks.main_screen_attached.callback({ options: {} }), false)
 	})
 
 	it('routes indexed callbacks to the main-track helpers', async () => {

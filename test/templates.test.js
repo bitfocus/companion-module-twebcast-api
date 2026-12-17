@@ -107,8 +107,7 @@ function isSlotButton(control) {
 	const actions = control?.steps?.['0']?.action_sets?.down
 	if (!Array.isArray(actions)) return false
 	return actions.some(
-		(action) =>
-			action.action === 'main_participant_goto_slot_index' || action.action === 'main_screen_goto_slot_index',
+		(action) => action.action === 'main_participant_goto_slot_index' || action.action === 'main_screen_goto_slot_index',
 	)
 }
 
@@ -202,6 +201,87 @@ function assertTemplate(name, generated, { minRow, maxRow, minColumn, maxColumn,
 	}
 	for (const variableId of refs.variables) {
 		assert.ok(defs.variables[variableId], `template ${name} references unknown variable ${variableId}`)
+	}
+
+	assertLiveFeedbackStyles(name, committed)
+}
+
+const GREEN_STYLE = { bgcolor: 1804861, color: 16777215 }
+const SCREEN_BLUE = 10868979
+const BLACK = 0
+
+function downActions(control) {
+	return control?.steps?.['0']?.action_sets?.down || []
+}
+
+function findButtons(config, predicate) {
+	const found = []
+	for (const page of Object.values(config.pages)) {
+		eachControl(page, (_row, _column, control) => {
+			if (control.type === 'button' && predicate(control)) found.push(control)
+		})
+	}
+	return found
+}
+
+function assertLiveFeedbackStyles(name, config) {
+	const screenMode = findButtons(config, (control) =>
+		downActions(control).some((action) => action.action === 'main_screen_attach_toggle'),
+	)
+	assert.ok(screenMode.length > 0, `${name} missing SCREEN MODE buttons`)
+	for (const control of screenMode) {
+		assert.equal(control.style.bgcolor, BLACK, `${name} SCREEN MODE base bgcolor`)
+		assert.equal(control.style.color, SCREEN_BLUE, `${name} SCREEN MODE base color`)
+		const attached = control.feedbacks.find((feedback) => feedback.type === 'main_screen_attached')
+		assert.ok(attached, `${name} SCREEN MODE missing main_screen_attached`)
+		assert.equal(attached.style.bgcolor, SCREEN_BLUE)
+		assert.equal(attached.style.color, BLACK)
+	}
+
+	const slotButtons = findButtons(config, isSlotButton)
+	assert.ok(slotButtons.length > 0, `${name} missing slot buttons`)
+	for (const control of slotButtons) {
+		const active = control.feedbacks.find(
+			(feedback) =>
+				feedback.type === 'main_participant_slot_index_active' || feedback.type === 'main_screen_slot_index_active',
+		)
+		assert.ok(active, `${name} slot button missing active feedback`)
+		assert.equal(active.style.bgcolor, GREEN_STYLE.bgcolor)
+		assert.equal(active.style.color, GREEN_STYLE.color)
+	}
+
+	const actionButtons = findButtons(config, (control) =>
+		downActions(control).some((action) => action.action === 'event_action_trigger_index'),
+	)
+	assert.ok(actionButtons.length > 0, `${name} missing action buttons`)
+	for (const control of actionButtons) {
+		const index = downActions(control).find((action) => action.action === 'event_action_trigger_index').options.index
+		const ok = control.feedbacks.find((feedback) => feedback.type === 'event_action_index_ok')
+		assert.ok(ok, `${name} action ${index} missing event_action_index_ok`)
+		assert.equal(ok.style.bgcolor, GREEN_STYLE.bgcolor)
+		assert.equal(ok.style.color, GREEN_STYLE.color)
+		const dim = control.feedbacks.find(
+			(feedback) => feedback.type === 'event_action_index_exists' && feedback.isInverted,
+		)
+		if (index <= 3) assert.equal(dim, undefined, `${name} action ${index} must not be dimmed`)
+		else assert.ok(dim, `${name} action ${index} should dim when missing`)
+	}
+
+	const toggleButtons = findButtons(config, (control) =>
+		downActions(control).some((action) => action.action === 'event_toggle_set_index'),
+	)
+	assert.ok(toggleButtons.length > 0, `${name} missing toggle buttons`)
+	for (const control of toggleButtons) {
+		const index = downActions(control).find((action) => action.action === 'event_toggle_set_index').options.index
+		const active = control.feedbacks.find((feedback) => feedback.type === 'event_toggle_index_active')
+		assert.ok(active, `${name} toggle ${index} missing event_toggle_index_active`)
+		assert.equal(active.style.bgcolor, GREEN_STYLE.bgcolor)
+		assert.equal(active.style.color, GREEN_STYLE.color)
+		const dim = control.feedbacks.find(
+			(feedback) => feedback.type === 'event_toggle_index_exists' && feedback.isInverted,
+		)
+		if (index <= 3) assert.equal(dim, undefined, `${name} toggle ${index} must not be dimmed`)
+		else assert.ok(dim, `${name} toggle ${index} should dim when missing`)
 	}
 }
 
