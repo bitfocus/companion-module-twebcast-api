@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { combineRgb } from '@companion-module/base'
-import { ApiClient, FailedPayloadError, readAttachedOrDetached, readMissingBuiltinToggleStates } from '../src/api.js'
+import { ApiClient, FailedPayloadError, readAttachedOrDetached } from '../src/api.js'
 import { UpdateFeedbacks } from '../src/feedbacks.js'
 import { ACTION_OK_FLASH_MS } from '../src/constants.js'
-import { clearActionFlashTimers, startActionOkFlash } from '../src/main.js'
+import TwebcastInstance, { clearActionFlashTimers, startActionOkFlash } from '../src/main.js'
 import { UpdatePresets } from '../src/presets.js'
+import { buildVariableValues } from '../src/variables.js'
 import {
 	applyActionPoll,
 	applyCommandResult,
@@ -63,31 +64,26 @@ function twoTrackState() {
 	})
 }
 
-describe('getAttached / getToggle API', () => {
-	it('GETs attached and toggleN endpoints', async () => {
-		const calls = []
+describe('getAttached API', () => {
+	it('GETs the attached endpoint', async () => {
+		let captured
 		const client = new ApiClient({
 			baseUrl: 'https://live.twebcast.com',
 			eventId: 'abc12',
 			apiKey: 'key',
 			fetchImpl: async (url, options) => {
-				calls.push({ url, method: options.method })
-				if (url.endsWith('/attached')) return jsonResponse(200, { success: true, attached: true })
-				return jsonResponse(200, { eventToggle: { toggle2: false } })
+				captured = { url, method: options.method }
+				return jsonResponse(200, { success: true, attached: true })
 			},
 		})
 
 		const attached = await client.getAttached(SCREEN_ID)
-		const toggle = await client.getToggle(2)
 		assert.equal(attached.attached, true)
-		assert.equal(toggle.eventToggle.toggle2, false)
 		assert.equal(
-			calls[0].url,
+			captured.url,
 			`https://live.twebcast.com/api/public/event/abc12/navigation/track/${SCREEN_ID}/attached`,
 		)
-		assert.equal(calls[0].method, 'GET')
-		assert.equal(calls[1].url, 'https://live.twebcast.com/api/public/event/abc12/action/toggle2')
-		assert.equal(calls[1].method, 'GET')
+		assert.equal(captured.method, 'GET')
 	})
 })
 
@@ -106,23 +102,6 @@ describe('readAttachedOrDetached', () => {
 			},
 		}
 		assert.equal(await readAttachedOrDetached(api, SCREEN_ID), false)
-	})
-})
-
-describe('readMissingBuiltinToggleStates', () => {
-	it('polls only built-in toggles missing from get-all and ignores failures', async () => {
-		const calls = []
-		const api = {
-			getToggle: async (button) => {
-				calls.push(button)
-				if (button === 3) throw new FailedPayloadError({ success: false })
-				return { eventToggle: { [`toggle${button}`]: button === 2 } }
-			},
-		}
-		const extra = await readMissingBuiltinToggleStates(api, { toggle1: true })
-		assert.deepEqual(calls.sort(), [2, 3])
-		assert.equal(extra.toggle2, true)
-		assert.equal(extra.toggle3, undefined)
 	})
 })
 
@@ -165,12 +144,77 @@ describe('screen attached state', () => {
 })
 
 describe('builtin toggle merge', () => {
-	it('merges GET toggleN results into eventToggle', () => {
-		let state = applyActionPoll(twoTrackState(), { eventAction: [], eventToggle: {}, emeeting: { running: false } })
-		state = mergeEventToggles(state, { toggle1: true, toggle2: false, toggle3: true })
-		assert.equal(state.eventToggle.toggle1, true)
-		assert.equal(state.eventToggle.toggle2, false)
-		assert.equal(state.eventToggle.toggle3, true)
+	it('merges PUT toggle results into eventToggle', () => {
+		let state = applyActionPoll(twoTrackState(), {
+			eventAction: [],
+			eventToggle: { toggle2: false },
+			emeeting: { running: false },
+		})
+		state = mergeEventToggles(state, { toggle2: true })
+		assert.equal(state.eventToggle.toggle2, true)
+	})
+})
+
+describe('get-all is the source of truth for actions and toggles', () => {
+	it('only exposes toggle 2 when get-all returns only toggle2', async () => {
+		const state = applyActionPoll(twoTrackState(), {
+			eventAction: [],
+			eventToggle: { toggle2: true },
+		})
+		const values = buildVariableValues(state)
+		assert.equal(values.toggle_2_name, 'Toggle 2')
+		assert.equal(values.toggle_2_state, 'ON')
+		assert.equal(values.toggle_1_name, '')
+		assert.equal(values.toggle_1_state, '')
+		assert.equal(values.toggle_3_name, '')
+		assert.equal(values.toggle_3_state, '')
+		assert.equal(values.action_1_name, '')
+		assert.equal(values.action_2_name, '')
+		assert.equal(values.action_3_name, '')
+
+		const captured = { feedbacks: null }
+		const feedbackSelf = {
+			state,
+			getDefaultTrackId() {
+				return PARTICIPANT_ID
+			},
+			setFeedbackDefinitions(defs) {
+				captured.feedbacks = defs
+			},
+		}
+		UpdateFeedbacks(feedbackSelf)
+		assert.equal(captured.feedbacks.event_toggle_index_exists.callback({ options: { index: 2 } }), true)
+		assert.equal(captured.feedbacks.event_toggle_index_active.callback({ options: { index: 2 } }), true)
+		assert.equal(captured.feedbacks.event_toggle_index_exists.callback({ options: { index: 1 } }), false)
+		assert.equal(captured.feedbacks.event_toggle_index_exists.callback({ options: { index: 3 } }), false)
+		assert.equal(captured.feedbacks.event_toggle_index_active.callback({ options: { index: 1 } }), false)
+		assert.equal(captured.feedbacks.event_action_index_exists.callback({ options: { index: 1 } }), false)
+		assert.equal(captured.feedbacks.event_action_index_exists.callback({ options: { index: 2 } }), false)
+		assert.equal(captured.feedbacks.event_action_index_exists.callback({ options: { index: 3 } }), false)
+
+		const apiCalls = []
+		const warnings = []
+		const runner = {
+			state,
+			warnNoOp(message) {
+				warnings.push(message)
+			},
+			async runApiCommand(...args) {
+				apiCalls.push(args)
+			},
+		}
+		await TwebcastInstance.prototype.runIndexedEventAction.call(runner, 1)
+		await TwebcastInstance.prototype.runIndexedEventAction.call(runner, 2)
+		await TwebcastInstance.prototype.runIndexedEventAction.call(runner, 3)
+		await TwebcastInstance.prototype.runIndexedEventToggle.call(runner, 1)
+		await TwebcastInstance.prototype.runIndexedEventToggle.call(runner, 3)
+		assert.equal(apiCalls.length, 0)
+		assert.ok(warnings.some((message) => message.includes('action 1')))
+		assert.ok(warnings.some((message) => message.includes('toggle 1')))
+		assert.ok(warnings.some((message) => message.includes('toggle 3')))
+
+		await TwebcastInstance.prototype.runIndexedEventToggle.call(runner, 2)
+		assert.deepEqual(apiCalls, [['toggleButton', 2]])
 	})
 })
 
@@ -248,9 +292,13 @@ describe('live feedback styles and callbacks', () => {
 		assert.equal(captured.presets.dyn_screen_attach.feedbacks[0].feedbackId, 'main_screen_attached')
 		assert.deepEqual(captured.presets.dyn_participant_slot_1.feedbacks[1].style, GREEN)
 		assert.deepEqual(captured.presets.dyn_screen_slot_1.feedbacks[1].style, GREEN)
-		assert.equal(captured.presets.dyn_action_1.feedbacks[0].feedbackId, 'event_action_index_ok')
-		assert.deepEqual(captured.presets.dyn_action_1.feedbacks[0].style, GREEN)
-		assert.equal(captured.presets.dyn_toggle_1.feedbacks[0].feedbackId, 'event_toggle_index_active')
-		assert.deepEqual(captured.presets.dyn_toggle_1.feedbacks[0].style, GREEN)
+		assert.equal(captured.presets.dyn_action_1.feedbacks[0].feedbackId, 'event_action_index_exists')
+		assert.equal(captured.presets.dyn_action_1.feedbacks[0].isInverted, true)
+		assert.equal(captured.presets.dyn_action_1.feedbacks[1].feedbackId, 'event_action_index_ok')
+		assert.deepEqual(captured.presets.dyn_action_1.feedbacks[1].style, GREEN)
+		assert.equal(captured.presets.dyn_toggle_1.feedbacks[0].feedbackId, 'event_toggle_index_exists')
+		assert.equal(captured.presets.dyn_toggle_1.feedbacks[0].isInverted, true)
+		assert.equal(captured.presets.dyn_toggle_1.feedbacks[1].feedbackId, 'event_toggle_index_active')
+		assert.deepEqual(captured.presets.dyn_toggle_1.feedbacks[1].style, GREEN)
 	})
 })

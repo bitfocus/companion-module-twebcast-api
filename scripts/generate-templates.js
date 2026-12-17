@@ -140,37 +140,34 @@ function slotButton(idFn, { kind, index, gotoAction, existsFeedback, activeFeedb
 }
 
 function actionButton(idFn, index) {
-	const feedbacks = [
-		twFeedback(idFn, 'event_action_index_ok', { index }, { bgcolor: COLORS.toggleOnBg, color: COLORS.white }, false),
-	]
-	if (index > 3) feedbacks.unshift(dimIfMissing(idFn, 'event_action_index_exists', index))
 	return button({
 		text: `$(twebcast:action_${index}_name)`,
 		bgcolor: COLORS.event,
 		color: COLORS.black,
 		actions: [twAction(idFn, 'event_action_trigger_index', { index })],
-		feedbacks,
+		feedbacks: [
+			dimIfMissing(idFn, 'event_action_index_exists', index),
+			twFeedback(idFn, 'event_action_index_ok', { index }, { bgcolor: COLORS.toggleOnBg, color: COLORS.white }, false),
+		],
 	})
 }
 
 function toggleButton(idFn, index) {
-	const feedbacks = []
-	if (index > 3) feedbacks.push(dimIfMissing(idFn, 'event_toggle_index_exists', index))
-	feedbacks.push(
-		twFeedback(
-			idFn,
-			'event_toggle_index_active',
-			{ index },
-			{ bgcolor: COLORS.toggleOnBg, color: COLORS.white },
-			false,
-		),
-	)
 	return button({
 		text: `$(twebcast:toggle_${index}_name)`,
 		bgcolor: COLORS.event,
 		color: COLORS.black,
 		actions: [twAction(idFn, 'event_toggle_set_index', { index, mode: 'toggle' })],
-		feedbacks,
+		feedbacks: [
+			dimIfMissing(idFn, 'event_toggle_index_exists', index),
+			twFeedback(
+				idFn,
+				'event_toggle_index_active',
+				{ index },
+				{ bgcolor: COLORS.toggleOnBg, color: COLORS.white },
+				false,
+			),
+		],
 	})
 }
 

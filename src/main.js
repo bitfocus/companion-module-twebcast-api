@@ -1,12 +1,6 @@
 import { InstanceBase, InstanceStatus } from '@companion-module/base'
 import { UpdateActions } from './actions.js'
-import {
-	ApiClient,
-	FailedPayloadError,
-	mapErrorToStatus,
-	readAttachedOrDetached,
-	readMissingBuiltinToggleStates,
-} from './api.js'
+import { ApiClient, FailedPayloadError, mapErrorToStatus, readAttachedOrDetached } from './api.js'
 import { getConfigFields, validateConnectionConfig } from './config.js'
 import { ACTION_OK_FLASH_MS, CONNECTION, LAST_RESULT } from './constants.js'
 import { UpdateFeedbacks } from './feedbacks.js'
@@ -22,7 +16,6 @@ import {
 	getMainParticipantTrack,
 	getMainScreenTrack,
 	getSlotAtIndex,
-	mergeEventToggles,
 	parseIndex,
 	pickMainParticipantTrack,
 	setActionOkFlash,
@@ -170,10 +163,6 @@ export default class TwebcastInstance extends InstanceBase {
 				if (this.destroyed) return
 				this.state = applyScreenAttached(this.state, mainScreen.id, attached)
 			}
-
-			const extraToggles = await readMissingBuiltinToggleStates(this.api, this.state.eventToggle)
-			if (this.destroyed) return
-			this.state = mergeEventToggles(this.state, extraToggles)
 
 			this.setConnectionStatus(InstanceStatus.Ok)
 			this.publishDefinitions()

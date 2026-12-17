@@ -1,4 +1,4 @@
-import { ACTION_BUTTONS, BUILTIN_EVENT_BUTTON_COUNT, INDEX_OPTION_MAX, TOGGLE_BUTTONS } from './constants.js'
+import { ACTION_BUTTONS, INDEX_OPTION_MAX, TOGGLE_BUTTONS } from './constants.js'
 import { coerceSlotName } from './utils.js'
 
 export function createInitialState() {
@@ -106,16 +106,11 @@ export function toggleKey(index) {
 	return `toggle${index}`
 }
 
-export function isBuiltinEventIndex(index) {
-	const parsed = parseIndex(index, INDEX_OPTION_MAX)
-	return parsed != null && parsed <= BUILTIN_EVENT_BUTTON_COUNT
-}
-
 export function getIndexedActionId(state, index) {
 	const parsed = parseIndex(index, INDEX_OPTION_MAX)
 	if (!parsed) return null
 	const exact = actionKey(parsed)
-	if (isBuiltinEventIndex(parsed) || (state.eventAction || []).includes(exact)) return exact
+	if ((state.eventAction || []).includes(exact)) return exact
 	return null
 }
 
@@ -123,7 +118,6 @@ export function getIndexedToggleKey(state, index) {
 	const parsed = parseIndex(index, INDEX_OPTION_MAX)
 	if (!parsed) return null
 	const key = toggleKey(parsed)
-	if (isBuiltinEventIndex(parsed)) return key
 	if (state.eventToggle && Object.prototype.hasOwnProperty.call(state.eventToggle, key)) return key
 	return null
 }

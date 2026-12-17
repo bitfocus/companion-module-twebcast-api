@@ -313,6 +313,12 @@ export function UpdatePresets(self) {
 			options: { index: 1 },
 			feedbacks: [
 				{
+					feedbackId: 'event_action_index_exists',
+					options: { index: 1 },
+					isInverted: true,
+					style: { bgcolor: combineRgb(20, 20, 20), color: combineRgb(68, 68, 68) },
+				},
+				{
 					feedbackId: 'event_action_index_ok',
 					options: { index: 1 },
 					style: { bgcolor: ACTIVE_GREEN, color: WHITE },
@@ -326,6 +332,12 @@ export function UpdatePresets(self) {
 			actionId: 'event_toggle_set_index',
 			options: { index: 1, mode: 'toggle' },
 			feedbacks: [
+				{
+					feedbackId: 'event_toggle_index_exists',
+					options: { index: 1 },
+					isInverted: true,
+					style: { bgcolor: combineRgb(20, 20, 20), color: combineRgb(68, 68, 68) },
+				},
 				{
 					feedbackId: 'event_toggle_index_active',
 					options: { index: 1 },

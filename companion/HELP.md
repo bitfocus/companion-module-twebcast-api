@@ -34,8 +34,8 @@ After the first poll:
 
 - Unused slots dim; the **current** participant/screen slot highlights **green**.
 - **SCREEN MODE** is black with light-blue text when detached, and light-blue with black text when attached (`GET .../attached`, updated instantly from `attach-toggle`).
-- Toggle 1–3 always exist (polled via `GET /action/toggle1..3` if `get-all` omitted them) and turn **green** when ON.
-- Action 1–3 always exist and flash **green** for 1.5 seconds after HTTP 200 `{ success: true }`.
+- Configured toggles (from `GET /action/get-all`) turn **green** when ON; unused action/toggle buttons stay blank and dimmed.
+- Configured actions flash **green** for 1.5 seconds after HTTP 200 `{ success: true }`.
 
 ## API key
 
@@ -65,7 +65,7 @@ Track dropdowns are filled from `GET /navigation/get-tracks`. The default track 
 - Toggle button 1–3
 - Toggle e-meeting
 
-Configured extra actions/toggles (4+) come from `GET /action/get-all`. Action 1–3 and Toggle 1–3 are built into the Twebcast API and are always available, even when `get-all` returns empty lists. Toggles 1–3 are also polled individually (`GET /action/toggle1..3`) so ON/OFF is accurate.
+Which actions and toggles exist, and the live ON/OFF of each configured toggle, come only from `GET /action/get-all`. Buttons for indexes that are not in `eventAction` / `eventToggle` stay blank, dim, and do nothing.
 
 ### Screen controls (screen tracks only)
 
@@ -134,8 +134,8 @@ Use the connection shortname `twebcast`, for example `$(twebcast:main_slot)`.
 | `main_screen_attached`                          | `attached` / `detached` / `""`                                     |
 | `participant_slot_1_name` … `_26_name`          | Slot names on the main participant track (empty if unused)         |
 | `screen_slot_1_name` … `_26_name`               | Slot names on the main screen track (empty if unused)              |
-| `action_1_name` … `action_7_name`               | Event action labels (`Action 1`–`3` always; 4+ empty if unused)    |
-| `toggle_1_name` / `toggle_1_state` … `_7_`      | `Toggle N` and `ON`/`OFF` (1–3 always; 4+ empty if unused)         |
+| `action_1_name` … `action_7_name`               | Event action labels (empty if that action is not in `get-all`)     |
+| `toggle_1_name` / `toggle_1_state` … `_7_`      | `Toggle N` and `ON`/`OFF`/`""` (empty if not in `get-all`)         |
 | `emeeting_running`                              | `true` / `false`                                                   |
 | `last_result`                                   | `ok` or `failed`                                                   |
 | `connection`                                    | Companion connection status                                        |

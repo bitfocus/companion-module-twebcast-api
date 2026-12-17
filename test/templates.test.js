@@ -263,8 +263,7 @@ function assertLiveFeedbackStyles(name, config) {
 		const dim = control.feedbacks.find(
 			(feedback) => feedback.type === 'event_action_index_exists' && feedback.isInverted,
 		)
-		if (index <= 3) assert.equal(dim, undefined, `${name} action ${index} must not be dimmed`)
-		else assert.ok(dim, `${name} action ${index} should dim when missing`)
+		assert.ok(dim, `${name} action ${index} should dim when missing`)
 	}
 
 	const toggleButtons = findButtons(config, (control) =>
@@ -280,8 +279,7 @@ function assertLiveFeedbackStyles(name, config) {
 		const dim = control.feedbacks.find(
 			(feedback) => feedback.type === 'event_toggle_index_exists' && feedback.isInverted,
 		)
-		if (index <= 3) assert.equal(dim, undefined, `${name} toggle ${index} must not be dimmed`)
-		else assert.ok(dim, `${name} toggle ${index} should dim when missing`)
+		assert.ok(dim, `${name} toggle ${index} should dim when missing`)
 	}
 }
 

@@ -1821,7 +1821,21 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0058",
+                "id": "sm-fb-0059",
+                "type": "event_action_index_exists",
+                "instance_id": "twebcast",
+                "options": {
+                  "index": 1
+                },
+                "style": {
+                  "bgcolor": 1315860,
+                  "color": 4473924
+                },
+                "isInverted": true,
+                "children": []
+              },
+              {
+                "id": "sm-fb-0060",
                 "type": "event_action_index_ok",
                 "instance_id": "twebcast",
                 "options": {
@@ -1840,7 +1854,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0059",
+                      "id": "sm-act-0058",
                       "action": "event_action_trigger_index",
                       "instance": "twebcast",
                       "options": {
@@ -1877,7 +1891,21 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0062",
+                "id": "sm-fb-0065",
+                "type": "event_action_index_exists",
+                "instance_id": "twebcast",
+                "options": {
+                  "index": 2
+                },
+                "style": {
+                  "bgcolor": 1315860,
+                  "color": 4473924
+                },
+                "isInverted": true,
+                "children": []
+              },
+              {
+                "id": "sm-fb-0066",
                 "type": "event_action_index_ok",
                 "instance_id": "twebcast",
                 "options": {
@@ -1896,7 +1924,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0063",
+                      "id": "sm-act-0064",
                       "action": "event_action_trigger_index",
                       "instance": "twebcast",
                       "options": {
@@ -1933,7 +1961,21 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0066",
+                "id": "sm-fb-0071",
+                "type": "event_action_index_exists",
+                "instance_id": "twebcast",
+                "options": {
+                  "index": 3
+                },
+                "style": {
+                  "bgcolor": 1315860,
+                  "color": 4473924
+                },
+                "isInverted": true,
+                "children": []
+              },
+              {
+                "id": "sm-fb-0072",
                 "type": "event_action_index_ok",
                 "instance_id": "twebcast",
                 "options": {
@@ -1952,7 +1994,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0067",
+                      "id": "sm-act-0070",
                       "action": "event_action_trigger_index",
                       "instance": "twebcast",
                       "options": {
@@ -1989,7 +2031,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0071",
+                "id": "sm-fb-0077",
                 "type": "event_action_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -2003,7 +2045,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0070",
+                "id": "sm-fb-0078",
                 "type": "event_action_index_ok",
                 "instance_id": "twebcast",
                 "options": {
@@ -2022,7 +2064,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0072",
+                      "id": "sm-act-0076",
                       "action": "event_action_trigger_index",
                       "instance": "twebcast",
                       "options": {
@@ -2107,7 +2149,21 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0060",
+                "id": "sm-fb-0062",
+                "type": "event_toggle_index_exists",
+                "instance_id": "twebcast",
+                "options": {
+                  "index": 1
+                },
+                "style": {
+                  "bgcolor": 1315860,
+                  "color": 4473924
+                },
+                "isInverted": true,
+                "children": []
+              },
+              {
+                "id": "sm-fb-0063",
                 "type": "event_toggle_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2164,7 +2220,21 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0064",
+                "id": "sm-fb-0068",
+                "type": "event_toggle_index_exists",
+                "instance_id": "twebcast",
+                "options": {
+                  "index": 2
+                },
+                "style": {
+                  "bgcolor": 1315860,
+                  "color": 4473924
+                },
+                "isInverted": true,
+                "children": []
+              },
+              {
+                "id": "sm-fb-0069",
                 "type": "event_toggle_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2183,7 +2253,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0065",
+                      "id": "sm-act-0067",
                       "action": "event_toggle_set_index",
                       "instance": "twebcast",
                       "options": {
@@ -2221,7 +2291,21 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0068",
+                "id": "sm-fb-0074",
+                "type": "event_toggle_index_exists",
+                "instance_id": "twebcast",
+                "options": {
+                  "index": 3
+                },
+                "style": {
+                  "bgcolor": 1315860,
+                  "color": 4473924
+                },
+                "isInverted": true,
+                "children": []
+              },
+              {
+                "id": "sm-fb-0075",
                 "type": "event_toggle_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2240,7 +2324,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0069",
+                      "id": "sm-act-0073",
                       "action": "event_toggle_set_index",
                       "instance": "twebcast",
                       "options": {
@@ -2278,7 +2362,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0073",
+                "id": "sm-fb-0080",
                 "type": "event_toggle_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -2292,7 +2376,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0074",
+                "id": "sm-fb-0081",
                 "type": "event_toggle_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2311,7 +2395,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0075",
+                      "id": "sm-act-0079",
                       "action": "event_toggle_set_index",
                       "instance": "twebcast",
                       "options": {
@@ -2370,7 +2454,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0078",
+                "id": "sm-fb-0084",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -2384,7 +2468,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0079",
+                "id": "sm-fb-0085",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2403,7 +2487,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0077",
+                      "id": "sm-act-0083",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -2440,7 +2524,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0081",
+                "id": "sm-fb-0087",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -2454,7 +2538,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0082",
+                "id": "sm-fb-0088",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2473,7 +2557,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0080",
+                      "id": "sm-act-0086",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -2510,7 +2594,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0084",
+                "id": "sm-fb-0090",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -2524,7 +2608,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0085",
+                "id": "sm-fb-0091",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2543,7 +2627,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0083",
+                      "id": "sm-act-0089",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -2580,7 +2664,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0087",
+                "id": "sm-fb-0093",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -2594,7 +2678,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0088",
+                "id": "sm-fb-0094",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2613,7 +2697,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0086",
+                      "id": "sm-act-0092",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -2656,7 +2740,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0076",
+                      "id": "sm-act-0082",
                       "action": "set_page",
                       "instance": "internal",
                       "options": {
@@ -2698,7 +2782,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0090",
+                "id": "sm-fb-0096",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -2712,7 +2796,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0091",
+                "id": "sm-fb-0097",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2731,7 +2815,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0089",
+                      "id": "sm-act-0095",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -2768,7 +2852,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0093",
+                "id": "sm-fb-0099",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -2782,7 +2866,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0094",
+                "id": "sm-fb-0100",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2801,7 +2885,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0092",
+                      "id": "sm-act-0098",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -2838,7 +2922,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0096",
+                "id": "sm-fb-0102",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -2852,7 +2936,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0097",
+                "id": "sm-fb-0103",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2871,7 +2955,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0095",
+                      "id": "sm-act-0101",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -2908,7 +2992,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0099",
+                "id": "sm-fb-0105",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -2922,7 +3006,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0100",
+                "id": "sm-fb-0106",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -2941,7 +3025,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0098",
+                      "id": "sm-act-0104",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -2983,7 +3067,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0102",
+                "id": "sm-fb-0108",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -2997,7 +3081,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0103",
+                "id": "sm-fb-0109",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -3016,7 +3100,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0101",
+                      "id": "sm-act-0107",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -3053,7 +3137,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0105",
+                "id": "sm-fb-0111",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -3067,7 +3151,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0106",
+                "id": "sm-fb-0112",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -3086,7 +3170,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0104",
+                      "id": "sm-act-0110",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -3123,7 +3207,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0108",
+                "id": "sm-fb-0114",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -3137,7 +3221,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0109",
+                "id": "sm-fb-0115",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -3156,7 +3240,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0107",
+                      "id": "sm-act-0113",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -3193,7 +3277,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0111",
+                "id": "sm-fb-0117",
                 "type": "main_screen_slot_index_exists",
                 "instance_id": "twebcast",
                 "options": {
@@ -3207,7 +3291,7 @@
                 "children": []
               },
               {
-                "id": "sm-fb-0112",
+                "id": "sm-fb-0118",
                 "type": "main_screen_slot_index_active",
                 "instance_id": "twebcast",
                 "options": {
@@ -3226,7 +3310,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0110",
+                      "id": "sm-act-0116",
                       "action": "main_screen_goto_slot_index",
                       "instance": "twebcast",
                       "options": {
@@ -3283,7 +3367,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0114",
+                      "id": "sm-act-0120",
                       "action": "main_screen_move_vertical",
                       "instance": "twebcast",
                       "options": {
@@ -3324,7 +3408,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0115",
+                      "id": "sm-act-0121",
                       "action": "main_screen_move_vertical",
                       "instance": "twebcast",
                       "options": {
@@ -3365,7 +3449,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0116",
+                      "id": "sm-act-0122",
                       "action": "main_screen_play_toggle",
                       "instance": "twebcast",
                       "options": {},
@@ -3400,7 +3484,7 @@
             },
             "feedbacks": [
               {
-                "id": "sm-fb-0118",
+                "id": "sm-fb-0124",
                 "type": "main_screen_attached",
                 "instance_id": "twebcast",
                 "options": {},
@@ -3417,7 +3501,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0117",
+                      "id": "sm-act-0123",
                       "action": "main_screen_attach_toggle",
                       "instance": "twebcast",
                       "options": {},
@@ -3458,7 +3542,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0113",
+                      "id": "sm-act-0119",
                       "action": "set_page",
                       "instance": "internal",
                       "options": {
@@ -3504,7 +3588,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0119",
+                      "id": "sm-act-0125",
                       "action": "main_screen_step",
                       "instance": "twebcast",
                       "options": {
@@ -3545,7 +3629,7 @@
                 "action_sets": {
                   "down": [
                     {
-                      "id": "sm-act-0120",
+                      "id": "sm-act-0126",
                       "action": "main_screen_step",
                       "instance": "twebcast",
                       "options": {

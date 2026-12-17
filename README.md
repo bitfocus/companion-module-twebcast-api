@@ -44,7 +44,7 @@ The module ships with two Companion 5.1 import files that use **position-indexed
 
 In Companion: **Import / Export → Import**, choose the `.companionconfig` file, import the **Twebcast** connection plus pages, then paste your Event ID and API key.
 
-After import, unused slots dim, the current slot highlights **green**, SCREEN MODE flips black/blue with attach state, Toggle 1–3 show green when ON, and Action 1–3 flash green for 1.5s after a successful trigger.
+After import, unused slots and unconfigured action/toggle buttons dim, the current slot highlights **green**, SCREEN MODE flips black/blue with attach state, configured toggles show green when ON, and configured actions flash green for 1.5s after a successful trigger.
 
 Regenerate the files after layout changes with `yarn generate:templates`.
 

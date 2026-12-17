@@ -25,8 +25,6 @@ export const CONNECTION = {
 
 export const ACTION_BUTTONS = [1, 2, 3]
 export const TOGGLE_BUTTONS = [1, 2, 3]
-/** Built-in Twebcast action/toggle endpoints (`action1..3`, `toggle1..3`) always exist. */
-export const BUILTIN_EVENT_BUTTON_COUNT = 3
 /** Brief green confirmation on action buttons after HTTP 200 `{ success: true }`. */
 export const ACTION_OK_FLASH_MS = 1500
 
