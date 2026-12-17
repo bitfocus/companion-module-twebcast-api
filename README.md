@@ -48,6 +48,34 @@ After import, unused slots and unconfigured action/toggle buttons dim, the curre
 
 Regenerate the files after layout changes with `yarn generate:templates`.
 
+## Releases (Step 1 distribution)
+
+Each GitHub Release ships the compiled Companion module (`.tgz`) plus the XL and Small Stream Deck templates. This is the Step 1 install path (not the Bitfocus module store).
+
+### Cut a release
+
+1. Set `version` in `package.json` to the new version (for example `1.0.0` or `1.0.0-beta.1`).
+2. Commit and merge that change.
+3. Tag the merged commit `vX.Y.Z` — the tag **must** be `v` plus the same `package.json` version — and push the tag:
+
+   ```bash
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+
+4. The **Release** workflow (`.github/workflows/release.yml`) runs on `v*` tags: it installs with Yarn 4, checks that the tag matches `package.json`, then runs `yarn test`, `yarn check`, and `yarn package`. It publishes a GitHub Release with:
+   - `twebcast-api-X.Y.Z.tgz` (Companion module package from `companion-module-build`)
+   - `twebcast-streamdeck-xl.companionconfig`
+   - `twebcast-streamdeck-small.companionconfig`
+
+Tags that contain a hyphen (for example `v1.0.0-beta.1`) are published as **pre-releases**. A tag that does not match `package.json` fails the workflow so a mismatched `.tgz` is never shipped.
+
+### Install the module (end users)
+
+1. Open the [GitHub Releases](https://github.com/twebcast/companion-module-twebcast-api/releases) page and download the `.tgz` for the version you want.
+2. In Companion go to **Modules → Import module package** and choose that `.tgz`.
+3. Add a **Twebcast** connection, or import a Stream Deck template from the same Release (**Import / Export → Import**) and then set Event ID and API key.
+
 ## Scripts
 
 ```bash
@@ -68,6 +96,8 @@ yarn format               # prettier
 | `src/actions.js` `feedbacks.js` `variables.js` `presets.js` | Dynamic Companion surface                                                  |
 | `src/config.js`                                             | Environment, Event ID, secret API key, poll interval                       |
 | `scripts/generate-templates.js`                             | Builds the XL and Small `.companionconfig` files                           |
+| `scripts/release-assets.js`                                 | Tag/version check and `.tgz` + template lookup for GitHub Releases         |
+| `.github/workflows/release.yml`                             | Tag-triggered build that publishes the `.tgz` and Stream Deck templates    |
 | `templates/`                                                | Ready-to-import Stream Deck layouts                                        |
 | `test/`                                                     | Unit tests (`node --test`)                                                 |
 
