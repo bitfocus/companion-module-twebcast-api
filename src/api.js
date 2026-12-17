@@ -1,4 +1,5 @@
-
+const { apiFeature } = require('./constants')
+const { updateTrackState, updateButtonState } = require('./state')
 // Custom error objects 
 class NetworkError extends Error {
     get name () {
@@ -30,19 +31,57 @@ class ApiClient {
       this.eventId = config.eventId
       return this
     }
-    async send ({ method, path, body}) {
+
+    pathFromFeature (feature) {
+
+        return `/api/public/event/${this.eventId}/${feature}`;
+
+    }
+
+    async init (instance) {
+        await this.getTracks(instance)
+        await this.getButtons(instance)
+    }
+
+    async getTracks (instance) {
+        const options = {
+            path: this.pathFromFeature(apiFeature.NAVIGATION) + '/get-tracks',
+
+        }
+        const tracks = await this.send(options); 
+        updateTrackState.call(instance, tracks?.tracks || [])
+
+    }
+
+    async getButtons (instance) {
+        const options = {
+            path: this.pathFromFeature(apiFeature.ACTION) + '/get-all',
+
+        }
+        const buttons = await this.send(options); 
+        console.log(buttons)
+        updateButtonState.call(instance, buttons)
+
+
+    } 
+
+    put ({ path, body }) {
+        return this.send({method: 'put', path, body});
+    }
+
+    async send ({ method = 'get', path, body}) {
         try {
     
             const fullUri = this.apiUrl + path
-            
+            console.log(fullUri);
             const response = await fetch(fullUri, {
-                method: 'POST',
+                method,
                 signal: AbortSignal.timeout(4900),
                 headers: {
                     'Content-type': 'application/json',
                     'Authorization': `Bearer ${this.apiKey}`,
                 },
-                body: JSON.stringify(body)
+                ...(body && {body: JSON.stringify(body)}),
             })
         
 
@@ -68,6 +107,7 @@ class ApiClient {
 
                 // fetch() throws TypeError on network problems
                 case 'TypeError':
+                    console.log(error);
                     throw new NetworkError('There is a problem with the connection')
 
                 // Pass errors through
