@@ -1,62 +1,110 @@
-const { eventIdRegExp, apiKeyRegExp } = require('./utils')
+import { DEFAULT_POLL_INTERVAL_MS, ENVIRONMENTS, MAX_POLL_INTERVAL_MS, MIN_POLL_INTERVAL_MS } from './constants.js'
+import { clampPollInterval, trimTrailingSlash } from './utils.js'
 
-
-
-
-function configFields() {
-    return [
-        {
-            type: 'static-text',
-            width: 12,
-            id: 'info',
-            label: 'Information',
-            value: `
-            Remote control your <a href="https://twebcast.com" target="_blank">Twebcast</a> event using Companion.<br><br>
-            Requires a Twebcast.com account. <br>
-            Enter the API key and event id from your API Explorer found in advanced settings on the event dashboard. 
-            `
-        },
-        {
-            type: 'textinput',
-            width: 4,
-            id: 'eventId',
-            label: 'Event ID',
-            regex: eventIdRegExp.toString(),
-            required: true,
-            default: 'YOUR-EVENT-ID',
-        },
-        {
-            type: 'textinput',
-            width: 8,
-            id: 'apiKey',
-            label: 'API Key',
-            regex: apiKeyRegExp.toString(),
-            required: true,
-            default: 'YOUR-API-KEY',
-        },
-        {
-            id: 'apiUrl',
-            type: 'dropdown',
-            label: 'Select host',
-            choices: [
-                { id: 'https://live.twebcast.com', label: 'Live' },
-                { id: 'https://stage.twebcast.com', label: 'Stage' },
-                { id: 'https://localhost', label: 'Development' },
-            ],
-            default: 'https://live.twebcast.com',
-            width: 12
-        },
-        {
-            id: 'devApiUrl',
-            type: 'textinput',
-            label: 'Development host',
-            isVisible: (options, data) => options.apiUrl == 'https://localhost',
-            default: 'https://localhost',
-            width: 12
-        }
-    ]
+export function getConfigFields() {
+	return [
+		{
+			type: 'static-text',
+			id: 'info',
+			label: 'Information',
+			width: 12,
+			value: `Control a <a href="https://twebcast.com" target="_blank">Twebcast</a> event from Companion using the public REST API.<br><br>
+Find the Event ID and API key in Advanced settings → API Explorer on the event dashboard.`,
+		},
+		{
+			type: 'dropdown',
+			id: 'environment',
+			label: 'Environment',
+			width: 6,
+			default: 'live',
+			disableAutoExpression: true,
+			choices: [
+				{ id: 'live', label: 'Live (live.twebcast.com)' },
+				{ id: 'stage', label: 'Stage (stage.twebcast.com)' },
+				{ id: 'custom', label: 'Custom URL' },
+			],
+		},
+		{
+			type: 'textinput',
+			id: 'customUrl',
+			label: 'Custom base URL',
+			width: 6,
+			default: '',
+			tooltip: 'Used only when Environment is Custom. Example: https://live.twebcast.com',
+			isVisibleExpression: `$(options:environment) === 'custom'`,
+		},
+		{
+			type: 'textinput',
+			id: 'eventId',
+			label: 'Event ID',
+			width: 6,
+			default: '',
+			minLength: 1,
+			tooltip: 'Usually a 5-character event ID. Leading and trailing spaces are ignored.',
+		},
+		{
+			type: 'secret-text',
+			id: 'apiKey',
+			label: 'API key',
+			width: 6,
+			default: '',
+			minLength: 1,
+			tooltip: 'Stored separately from the connection config and excluded from exports.',
+		},
+		{
+			type: 'static-text',
+			id: 'apiKeyHelp',
+			label: 'About the API key',
+			width: 12,
+			value: `The API key covers the whole organisation (group). The same key can be used for every event that belongs to that group. Never share it in logs, screenshots, or exported Companion configs.`,
+		},
+		{
+			type: 'number',
+			id: 'pollInterval',
+			label: 'Poll interval (ms)',
+			width: 6,
+			default: DEFAULT_POLL_INTERVAL_MS,
+			min: MIN_POLL_INTERVAL_MS,
+			max: MAX_POLL_INTERVAL_MS,
+			step: 100,
+			range: true,
+			clampValues: true,
+			tooltip: 'How often to refresh tracks and event buttons. Clamped to 500–10000 ms.',
+		},
+	]
 }
 
-module.exports = {
-    configFields,
-} 
+export function resolveBaseUrl(config) {
+	if (config?.environment === 'custom') {
+		return trimTrailingSlash(config.customUrl)
+	}
+	return ENVIRONMENTS[config?.environment] || ENVIRONMENTS.live
+}
+
+export function validateConnectionConfig(config, secrets) {
+	const eventId = String(config?.eventId ?? '').trim()
+	const apiKey = String(secrets?.apiKey ?? '').trim()
+	const pollInterval = clampPollInterval(config?.pollInterval)
+	const baseUrl = resolveBaseUrl(config)
+
+	if (!eventId) {
+		return { ok: false, message: 'Event ID is required' }
+	}
+	if (!apiKey) {
+		return { ok: false, message: 'API key is required' }
+	}
+	if (config?.environment === 'custom' && !baseUrl) {
+		return { ok: false, message: 'Custom base URL is required' }
+	}
+	if (baseUrl && !/^https?:\/\//i.test(baseUrl)) {
+		return { ok: false, message: 'Base URL must start with http:// or https://' }
+	}
+
+	return {
+		ok: true,
+		eventId,
+		apiKey,
+		pollInterval,
+		baseUrl,
+	}
+}

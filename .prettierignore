@@ -1,2 +1,6 @@
 package.json
 /LICENSE.md
+yarn.lock
+/pkg
+*.tgz
+node_modules
