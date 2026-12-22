@@ -128,10 +128,7 @@ describe('selected screen track helpers', () => {
 		assert.equal(state.selectedScreenTrackId, SCREEN_B)
 
 		state = applyTrackPoll(state, {
-			tracks: [
-				screenTrack(SCREEN_A, { name: 'LED wall', isMain: true }),
-				screenTrack(SCREEN_C, { name: 'Overflow' }),
-			],
+			tracks: [screenTrack(SCREEN_A, { name: 'LED wall', isMain: true }), screenTrack(SCREEN_C, { name: 'Overflow' })],
 		})
 		assert.equal(state.selectedScreenTrackId, SCREEN_A)
 		assert.equal(getSelectedScreenTrack(state).id, SCREEN_A)

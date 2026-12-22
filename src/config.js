@@ -20,7 +20,6 @@ Find the Event ID and API key in Advanced settings → API Explorer on the event
 			disableAutoExpression: true,
 			choices: [
 				{ id: 'live', label: 'Live (live.twebcast.com)' },
-				{ id: 'stage', label: 'Stage (stage.twebcast.com)' },
 				{ id: 'custom', label: 'Custom URL' },
 			],
 		},

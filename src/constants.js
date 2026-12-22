@@ -1,6 +1,5 @@
 export const ENVIRONMENTS = {
 	live: 'https://live.twebcast.com',
-	stage: 'https://stage.twebcast.com',
 }
 
 export const DEFAULT_POLL_INTERVAL_MS = 1000

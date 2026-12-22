@@ -11,11 +11,10 @@ This module is built for **Companion 5.1+**. It polls the connected event and ex
 3. In Companion, add a connection and choose **Twebcast**.
 4. Select the environment:
    - **Live** — `https://live.twebcast.com`
-   - **Stage** — `https://stage.twebcast.com`
-   - **Custom URL** — shown only when Custom is selected
+   - **Custom URL** — for other or custom Twebcast servers (shown only when Custom is selected)
 5. Paste the Event ID and API key.
 6. Leave the poll interval at `1000` ms unless you need a slower or faster refresh (`500`–`10000` ms).
-7. Drag presets from **Show control**, **Event buttons**, **Screen controls**, **Dynamic templates**, and **Maintenance** onto your Stream Deck, **or import a ready-made layout** from this module’s `templates/` folder (see below).
+7. Drag presets from **Show control**, **Event buttons**, **Screen controls**, **Dynamic templates**, and **Maintenance** onto your Stream Deck, **or import a ready-made layout** from the [`templates/`](https://github.com/bitfocus/companion-module-twebcast-api/tree/main/templates) folder in the GitHub repository (see below).
 
 The connection status becomes **OK** only after the first successful poll.
 
@@ -23,10 +22,12 @@ The connection status becomes **OK** only after the first successful poll.
 
 Use these when you want every button on the deck to follow whatever event is connected, with **no hardcoded track or slot UUIDs**.
 
+The `templates/` folder is **not** included in the packaged module `.tgz`. Download the files from the GitHub repository: [https://github.com/bitfocus/companion-module-twebcast-api/tree/main/templates](https://github.com/bitfocus/companion-module-twebcast-api/tree/main/templates).
+
 1. In Companion open **Import / Export → Import**.
 2. Choose one of:
-   - `templates/twebcast-streamdeck-xl.companionconfig` — Stream Deck XL (4×8, 5 pages)
-   - `templates/twebcast-streamdeck-small.companionconfig` — 3×5 layout (6 pages)
+   - `twebcast-streamdeck-xl.companionconfig` — Stream Deck XL (4×8, 5 pages)
+   - `twebcast-streamdeck-small.companionconfig` — 3×5 layout (6 pages)
 3. Import the **twebcast** connection and the pages.
 4. Open the connection and set **Event ID** and **API key** only.
 

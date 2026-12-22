@@ -56,7 +56,7 @@ describe('ApiClient', () => {
 	it('sends Bearer auth and never includes the API key in thrown messages', async () => {
 		let captured
 		const client = new ApiClient({
-			baseUrl: 'https://stage.twebcast.com',
+			baseUrl: 'https://example.test',
 			eventId: 'abc12',
 			apiKey: 'super-secret-key',
 			fetchImpl: async (url, options) => {
@@ -66,14 +66,14 @@ describe('ApiClient', () => {
 		})
 
 		await client.getTracks()
-		assert.equal(captured.url, 'https://stage.twebcast.com/api/public/event/abc12/navigation/get-tracks')
+		assert.equal(captured.url, 'https://example.test/api/public/event/abc12/navigation/get-tracks')
 		assert.equal(captured.options.headers.Authorization, 'Bearer super-secret-key')
 		assert.equal(captured.options.method, 'GET')
 	})
 
 	it('throws HttpError on 403', async () => {
 		const client = new ApiClient({
-			baseUrl: 'https://stage.twebcast.com',
+			baseUrl: 'https://example.test',
 			eventId: 'abc12',
 			apiKey: 'key',
 			fetchImpl: async () => jsonResponse(403, { success: false }, 'Forbidden'),
@@ -93,7 +93,7 @@ describe('ApiClient', () => {
 	it('throws HttpError on 404 and 410', async () => {
 		for (const status of [404, 410]) {
 			const client = new ApiClient({
-				baseUrl: 'https://stage.twebcast.com',
+				baseUrl: 'https://example.test',
 				eventId: 'abc12',
 				apiKey: 'key',
 				fetchImpl: async () => jsonResponse(status, { success: false }, 'Error'),
@@ -107,7 +107,7 @@ describe('ApiClient', () => {
 
 	it('throws FailedPayloadError on HTTP 200 {} and { success: false }', async () => {
 		const emptyClient = new ApiClient({
-			baseUrl: 'https://stage.twebcast.com',
+			baseUrl: 'https://example.test',
 			eventId: 'abc12',
 			apiKey: 'key',
 			fetchImpl: async () => jsonResponse(200, {}),
@@ -118,7 +118,7 @@ describe('ApiClient', () => {
 		)
 
 		const failClient = new ApiClient({
-			baseUrl: 'https://stage.twebcast.com',
+			baseUrl: 'https://example.test',
 			eventId: 'abc12',
 			apiKey: 'key',
 			fetchImpl: async () => jsonResponse(200, { success: false }),
@@ -131,7 +131,7 @@ describe('ApiClient', () => {
 
 	it('throws NetworkError on fetch TypeError', async () => {
 		const client = new ApiClient({
-			baseUrl: 'https://stage.twebcast.com',
+			baseUrl: 'https://example.test',
 			eventId: 'abc12',
 			apiKey: 'key',
 			fetchImpl: async () => {

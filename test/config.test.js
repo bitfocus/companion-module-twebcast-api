@@ -3,9 +3,8 @@ import { describe, it } from 'node:test'
 import { resolveBaseUrl, validateConnectionConfig } from '../src/config.js'
 
 describe('resolveBaseUrl', () => {
-	it('uses live, stage, or a trimmed custom URL', () => {
+	it('uses live or a trimmed custom URL', () => {
 		assert.equal(resolveBaseUrl({ environment: 'live' }), 'https://live.twebcast.com')
-		assert.equal(resolveBaseUrl({ environment: 'stage' }), 'https://stage.twebcast.com')
 		assert.equal(
 			resolveBaseUrl({ environment: 'custom', customUrl: ' https://example.test/ ' }),
 			'https://example.test',

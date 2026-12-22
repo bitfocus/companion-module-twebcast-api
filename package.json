@@ -1,6 +1,6 @@
 {
 	"name": "companion-module-twebcast-api",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"main": "src/main.js",
 	"type": "module",
 	"scripts": {
@@ -13,13 +13,13 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/twebcast/companion-module-twebcast-api.git"
+		"url": "git+https://github.com/bitfocus/companion-module-twebcast-api.git"
 	},
 	"bugs": {
-		"url": "https://github.com/twebcast/companion-module-twebcast-api/issues"
+		"url": "https://github.com/bitfocus/companion-module-twebcast-api/issues"
 	},
 	"engines": {
-		"node": "^22.22 || ^26.5",
+		"node": "^26",
 		"yarn": "^4"
 	},
 	"dependencies": {

@@ -8,8 +8,6 @@ export const UpgradeScripts = [
 		if (legacyUrl && !config.environment) {
 			if (legacyUrl === 'https://live.twebcast.com') {
 				config.environment = 'live'
-			} else if (legacyUrl === 'https://stage.twebcast.com') {
-				config.environment = 'stage'
 			} else {
 				config.environment = 'custom'
 				config.customUrl = config.devApiUrl || legacyUrl

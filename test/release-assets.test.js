@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { describe, it } from 'node:test'
@@ -15,31 +15,16 @@ import {
 } from '../scripts/release-assets.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const workflow = readFileSync(join(root, '.github/workflows/release.yml'), 'utf8')
+const releaseWorkflow = readFileSync(join(root, '.github/workflows/release.yaml'), 'utf8')
+const checksWorkflow = readFileSync(join(root, '.github/workflows/companion-module-checks.yaml'), 'utf8')
 
-describe('release workflow YAML', () => {
-	it('triggers on v* tags with contents:write and the required steps', () => {
-		assert.match(workflow, /^name: Release\n/m)
-		assert.match(workflow, /\non:\n {2}push:\n {4}tags:\n {6}- 'v\*'\n/)
-		assert.match(workflow, /\npermissions:\n {2}contents: write\n/)
-		assert.match(workflow, /\n {4}runs-on: ubuntu-latest\n/)
-		assert.match(workflow, /uses: actions\/checkout@v4/)
-		assert.match(workflow, /uses: actions\/setup-node@v4/)
-		assert.match(workflow, /node-version: '22'/)
-		assert.match(workflow, /run: corepack enable/)
-		assert.match(workflow, /yarn install --immutable/)
-		assert.match(workflow, /node scripts\/release-assets\.js verify-tag "\$GITHUB_REF_NAME"/)
-		assert.match(workflow, /run: yarn test/)
-		assert.match(workflow, /run: yarn check/)
-		assert.match(workflow, /run: yarn package/)
-		assert.match(workflow, /node scripts\/release-assets\.js locate/)
-		assert.match(workflow, /gh release create "\$GITHUB_REF_NAME"/)
-		assert.match(workflow, /--generate-notes/)
-		assert.match(workflow, /\[\[ "\$GITHUB_REF_NAME" == \*-\* \]\]/)
-		assert.match(workflow, /extra\+=\(--prerelease\)/)
-		assert.ok(workflow.includes('GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}'))
-		assert.equal(workflow.includes('softprops/action-gh-release'), false)
-		assert.equal(workflow.includes('ncipollo/release-action'), false)
+describe('Bitfocus GitHub workflows', () => {
+	it('uses the template release.yaml and companion-module-checks.yaml without a conflicting release.yml', () => {
+		assert.equal(existsSync(join(root, '.github/workflows/release.yml')), false)
+		assert.match(releaseWorkflow, /^name: Release\n/m)
+		assert.match(releaseWorkflow, /uses: bitfocus\/actions\/.github\/workflows\/module-checks.yaml@main/)
+		assert.match(checksWorkflow, /^name: Companion Module Checks\n/m)
+		assert.match(checksWorkflow, /uses: bitfocus\/actions\/.github\/workflows\/module-checks.yaml@main/)
 	})
 })
 
@@ -49,7 +34,10 @@ describe('tag / version check', () => {
 		assert.equal(assertTagMatchesVersion('v0.1.0', '0.1.0'), 'v0.1.0')
 		assert.equal(assertTagMatchesVersion('v1.0.0-beta.1', '1.0.0-beta.1'), 'v1.0.0-beta.1')
 
-		assert.throws(() => assertTagMatchesVersion('v0.2.0', '0.1.0'), /does not match package\.json version '0\.1\.0' \(expected 'v0\.1\.0'\)/)
+		assert.throws(
+			() => assertTagMatchesVersion('v0.2.0', '0.1.0'),
+			/does not match package\.json version '0\.1\.0' \(expected 'v0\.1\.0'\)/,
+		)
 		assert.throws(() => assertTagMatchesVersion('0.1.0', '0.1.0'), /expected 'v0\.1\.0'/)
 	})
 
@@ -81,11 +69,7 @@ describe('.tgz glob matching', () => {
 		const meta = { packageName: 'companion-module-twebcast-api', version: '0.1.0', manifestId: 'twebcast-api' }
 		assert.throws(() => findMatchingTgz(['twebcast-api-0.2.0.tgz', 'notes.tgz'], meta), /Found: none/)
 		assert.throws(
-			() =>
-				findMatchingTgz(
-					['twebcast-api-0.1.0.tgz', 'companion-module-twebcast-api-0.1.0.tgz'],
-					meta,
-				),
+			() => findMatchingTgz(['twebcast-api-0.1.0.tgz', 'companion-module-twebcast-api-0.1.0.tgz'], meta),
 			/Found: twebcast-api-0\.1\.0\.tgz, companion-module-twebcast-api-0\.1\.0\.tgz/,
 		)
 	})

@@ -41,6 +41,10 @@ describe('config fields', () => {
 
 		assert.equal(apiKey.type, 'secret-text')
 		assert.equal(environment.disableAutoExpression, true)
+		assert.deepEqual(
+			environment.choices.map((choice) => choice.id),
+			['live', 'custom'],
+		)
 		assert.equal(customUrl.isVisibleExpression, `$(options:environment) === 'custom'`)
 		assert.equal(eventId.default, '')
 		assert.equal(
@@ -62,13 +66,13 @@ describe('config fields', () => {
 		)
 
 		const ok = validateConnectionConfig(
-			{ eventId: '  abc12  ', environment: 'stage', pollInterval: 50 },
+			{ eventId: '  abc12  ', environment: 'live', pollInterval: 50 },
 			{ apiKey: '  token  ' },
 		)
 		assert.equal(ok.ok, true)
 		assert.equal(ok.eventId, 'abc12')
 		assert.equal(ok.apiKey, 'token')
-		assert.equal(ok.baseUrl, 'https://stage.twebcast.com')
+		assert.equal(ok.baseUrl, 'https://live.twebcast.com')
 		assert.equal(ok.pollInterval, 500)
 	})
 })
@@ -84,11 +88,10 @@ describe('installed companion API 2.2', () => {
 		assert.equal(manifest.shortname, 'twebcast')
 		assert.equal(manifest.manufacturer, 'Twebcast')
 		assert.deepEqual(manifest.products, ['Twebcast'])
-		assert.equal(manifest.runtime.type, 'node22')
+		assert.equal(manifest.runtime.type, 'node26')
 		assert.equal(manifest.runtime.api, 'nodejs-ipc')
 		assert.equal(manifest.runtime.entrypoint, '../src/main.js')
-		assert.equal(manifest.repository.includes('github.com/twebcast/companion-module-twebcast-api'), true)
-		assert.equal(manifest.bugs.includes('github.com/twebcast/companion-module-twebcast-api'), true)
-		assert.equal(manifest.repository.includes('bitfocus/'), false)
+		assert.equal(manifest.repository.includes('github.com/bitfocus/companion-module-twebcast-api'), true)
+		assert.equal(manifest.bugs.includes('github.com/bitfocus/companion-module-twebcast-api/issues'), true)
 	})
 })
