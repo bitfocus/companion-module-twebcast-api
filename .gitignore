@@ -4,3 +4,5 @@ package-lock.json
 /*.tgz
 DEBUG-*
 /.yarn
+.DS_Store
+**/.DS_Store
